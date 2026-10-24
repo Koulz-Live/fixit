@@ -11,7 +11,7 @@ export function secureResponse(response: VercelResponse, correlationId: string =
   return correlationId;
 }
 
-export function enforceRequestPolicy(request: VercelRequest, response: VercelResponse, limit = 120) {
+export function enforceRequestPolicy(request: VercelRequest, response: VercelResponse, limit = 120, maxPayloadBytes = 64_000) {
   const suppliedCorrelation = String(request.headers["x-correlation-id"] ?? "");
   const correlationId = secureResponse(response, /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(suppliedCorrelation) ? suppliedCorrelation : randomUUID());
   const forwarded = String(request.headers["x-forwarded-for"] ?? request.socket.remoteAddress ?? "unknown").split(",")[0].trim();
@@ -23,7 +23,7 @@ export function enforceRequestPolicy(request: VercelRequest, response: VercelRes
   if (window.count > limit) { response.status(429).json({ error: "RATE_LIMITED", correlationId }); return { allowed: false, correlationId, ipHash: key } as const; }
   if (["POST","PUT","PATCH","DELETE"].includes(request.method ?? "")) {
     const contentLength = Number(request.headers["content-length"] ?? 0);
-    if (contentLength > 64_000) { response.status(413).json({ error: "PAYLOAD_TOO_LARGE", correlationId }); return { allowed: false, correlationId, ipHash: key } as const; }
+    if (contentLength > maxPayloadBytes) { response.status(413).json({ error: "PAYLOAD_TOO_LARGE", correlationId }); return { allowed: false, correlationId, ipHash: key } as const; }
     const origin = request.headers.origin;
     const host = request.headers["x-forwarded-host"] ?? request.headers.host;
     if (origin && host && new URL(origin).host !== host) { response.status(403).json({ error: "ORIGIN_DENIED", correlationId }); return { allowed: false, correlationId, ipHash: key } as const; }

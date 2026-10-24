@@ -1,6 +1,8 @@
 # Fixit Platform
 
-Fixit is a governed, multi-tenant artisan marketplace and enterprise architecture workspace.
+Fixit is a governed, multi-tenant furniture-care marketplace and artisan operating platform for repair, assembly and fitted installation.
+
+Clients can submit guided photos of furniture, purchased kitchen or bedroom units and the surrounding room. Multimodal AI creates a structured work-card draft, site-verification checklist and unpriced bill of materials. A verified artisan must physically validate measurements, parts, substrate, services, fixings, scope, safety and price before sending the client an official quotation. Accepted work flows through evidence milestones, invoicing, double-entry accounting and exportable management reports.
 
 ## Technology
 

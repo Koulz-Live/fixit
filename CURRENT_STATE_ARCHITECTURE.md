@@ -2,7 +2,7 @@
 
 ## Overview
 
-Fixit is a React single-page application backed by authenticated Node.js APIs and Supabase. Vercel hosts the static Vite build and runs the API functions. Supabase is the authoritative identity and data platform.
+Fixit is a React single-page application backed by authenticated Node.js APIs and Supabase. Vercel hosts the static Vite build and runs the API functions. Supabase is the authoritative identity and data platform. The core furniture-care workflow covers repair, assembly and fitted installation, including guided multi-photo AI intake, artisan-reviewed bills of materials, quotations, jobs, invoices and financial reporting.
 
 ```mermaid
 flowchart LR
@@ -33,10 +33,17 @@ flowchart LR
 | `/` | Public | Enterprise architecture reference. |
 | `/login` | Public | Supabase sign-in and registration. |
 | `/marketplace` | Authenticated | Separate client and artisan tenant contexts. |
+| `/furniture` | Authenticated | Repair, assembly and installation work cards, site checks, BOMs, quotations and job milestones. |
+| `/assistant` | Authenticated | Governed service-request, quotation, job, message and invoice assistance. |
+| `/finance` | Authenticated | Artisan management accounts, job margins and controlled exports. |
+| `/admin` | Platform administrators | Cases, verification, approvals, configuration and executive oversight. |
+| `/security` | Authorized administrators | Security telemetry and SIEM-oriented operations. |
 | `/access` | Authenticated | Tenant users plus seven administrative tiers. |
 | `/logout` | Authenticated | Clears the Supabase session. |
 | `/api/marketplace` | Bearer token | Marketplace reads and service-request creation. |
 | `/api/access` | Bearer token | Membership directory, audit history, and controlled role changes. |
+| `/api/furniture-work-ai` | Bearer token | Multi-photo structured work-card and installation-site assessment generation. |
+| `/api/furniture` | Bearer token | Artisan BOM approval, quotation acceptance, milestones, completion and invoicing. |
 
 ## Security model
 

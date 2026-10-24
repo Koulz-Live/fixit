@@ -4,6 +4,9 @@ import type { User } from "@supabase/supabase-js";
 import Home from "../app/page";
 import AccessConsole from "../app/access/AccessConsole";
 import MarketplaceApp from "../app/marketplace/MarketplaceApp";
+import TenantAssistant from "./TenantAssistant";
+import AdminPortal from "./AdminPortal";
+import FurnitureWorkStudio from "./FurnitureWorkStudio";
 import LoginPage from "./LoginPage";
 import SecurityConsole from "./SecurityConsole";
 import FinanceConsole from "./FinanceConsole";
@@ -34,8 +37,11 @@ export default function App() {
     <Route path="/login" element={user ? <Navigate to="/marketplace" replace /> : <LoginPage />} />
     <Route path="/logout" element={<Logout />} />
     <Route path="/access" element={<Protected user={user}>{identity && <AccessConsole user={identity} signOutPath="/logout" />}</Protected>} />
+    <Route path="/admin" element={<Protected user={user}>{identity && <AdminPortal user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/security" element={<Protected user={user}>{identity && <SecurityConsole user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/finance" element={<Protected user={user}>{identity && <FinanceConsole user={identity} signOutPath="/logout" />}</Protected>} />
+    <Route path="/assistant" element={<Protected user={user}>{identity && <TenantAssistant user={identity} signOutPath="/logout" />}</Protected>} />
+    <Route path="/furniture" element={<Protected user={user}>{identity && <FurnitureWorkStudio user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/marketplace" element={<Protected user={user}>{identity && <MarketplaceApp user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>;

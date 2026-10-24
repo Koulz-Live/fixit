@@ -1,7 +1,7 @@
-import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { VercelRequest } from "@vercel/node";
 
-export type ApiIdentity = { user: User; userId: string; email: string; displayName: string; supabase: SupabaseClient };
+export type ApiIdentity = { user: { id: string; email?: string; user_metadata?: Record<string, unknown> }; userId: string; email: string; displayName: string; supabase: SupabaseClient };
 
 export async function requireIdentity(request: VercelRequest): Promise<ApiIdentity> {
   const url = process.env.SUPABASE_URL;
@@ -10,7 +10,7 @@ export async function requireIdentity(request: VercelRequest): Promise<ApiIdenti
   if (!url || !key) throw new Error("SERVER_CONFIGURATION_ERROR");
   if (!token) throw new Error("AUTHENTICATION_REQUIRED");
   const supabase = createClient(url, key, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false, autoRefreshToken: false } });
-  const { data, error } = await supabase.auth.getUser(token);
+  const { data, error } = await (supabase.auth as unknown as { getUser: (jwt: string) => Promise<{ data: { user: ApiIdentity["user"] | null }; error: unknown }> }).getUser(token);
   if (error || !data.user?.email) throw new Error("AUTHENTICATION_REQUIRED");
   const displayName = typeof data.user.user_metadata?.full_name === "string" ? data.user.user_metadata.full_name : data.user.email.split("@")[0];
   return { user: data.user, userId: data.user.id, email: data.user.email, displayName, supabase };
