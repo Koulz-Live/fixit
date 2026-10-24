@@ -1,11 +1,16 @@
 import type{VercelRequest,VercelResponse}from"@vercel/node";
 import{requireIdentity,statusFor}from"./_supabase.js";
 import{enforceRequestPolicy}from"./_security.js";
+import exportHandler from"./_finance-export.js";
 
 const isoDate=(value:unknown)=>/^\d{4}-\d{2}-\d{2}$/.test(String(value??""))?String(value):null;
 const uuidOrNull=(value:unknown)=>/^[0-9a-f-]{36}$/i.test(String(value??""))?String(value):null;
 
-export default async function handler(request:VercelRequest,response:VercelResponse){
+export default function handler(request:VercelRequest,response:VercelResponse){
+  return request.query.scope==="export"?exportHandler(request,response):financeHandler(request,response);
+}
+
+async function financeHandler(request:VercelRequest,response:VercelResponse){
  const policy=enforceRequestPolicy(request,response,request.method==="POST"?40:120);if(!policy.allowed)return;
  try{
   const identity=await requireIdentity(request);
