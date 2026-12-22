@@ -105,6 +105,7 @@ export default function DesignStudio({ user, signOutPath, category }: { user: { 
   const [data, setData] = useState<Workspace | null>(null);
   const [selected, setSelected] = useState<string>("");
   const [composing, setComposing] = useState(false);
+  const [startWith, setStartWith] = useState("new_install");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -131,19 +132,26 @@ export default function DesignStudio({ user, signOutPath, category }: { user: { 
   const words = copy[category];
 
   return <main className="ds-shell">
+    <div className="ds-utility"><span>Indicative prices. Quotes from local {words.makers}.</span><span className="ds-me">{user.name} · <a href={signOutPath}>Sign out</a></span></div>
     <header className="ds-top">
-      <Link to="/marketplace" className="ds-brand"><i>F</i><b>FIXIT</b><small>{words.name.toLowerCase()}</small></Link>
-      <nav className="ds-cats"><Link className={category === "kitchen" ? "active" : ""} to="/kitchen">Kitchens</Link><Link className={category === "suit" ? "active" : ""} to="/suits">Suits</Link></nav>
-      <div className="ds-me"><span>{user.name}</span><a href={signOutPath}>Sign out</a></div>
+      <div className="ds-top-row">
+        <Link to="/marketplace" className="ds-brand" aria-label="Fixit home"><b>FIXIT</b><small>{category === "kitchen" ? "kitchens" : "made to measure"}</small></Link>
+        <div className="ds-views" role="tablist" aria-label="Who you are here">
+          <button role="tab" aria-selected={view === "buyer"} className={view === "buyer" ? "active" : ""} onClick={() => setView("buyer")}>My requests</button>
+          <button role="tab" aria-selected={view === "maker"} className={view === "maker" ? "active" : ""} onClick={() => setView("maker")}>{words.maker} desk</button>
+        </div>
+      </div>
+      <nav className="ds-cats" aria-label="Categories"><Link className={category === "kitchen" ? "active" : ""} to="/kitchen">Kitchens</Link><Link className={category === "suit" ? "active" : ""} to="/suits">Suits</Link><Link to="/furniture">Repairs</Link><Link to="/marketplace">Marketplace</Link></nav>
     </header>
-    <div className="ds-views">
-      <button className={view === "buyer" ? "active" : ""} onClick={() => setView("buyer")}>My requests</button>
-      <button className={view === "maker" ? "active" : ""} onClick={() => setView("maker")}>{words.maker} desk</button>
+    <div className="ds-trust" aria-label="How Fixit works">
+      <span><i aria-hidden="true">✓</i>Rough price before quotes</span>
+      <span><i aria-hidden="true">✓</i>Compare {words.makers} side by side</span>
+      <span><i aria-hidden="true">✓</i>Track every step with photos</span>
     </div>
     {message && <div className="ds-message" role="status">{message}<button aria-label="Dismiss" onClick={() => setMessage("")}>×</button></div>}
     {!data ? <div className="ds-empty" aria-busy="true">Loading…</div>
       : view === "maker" && !isMaker ? <MakerProfile category={category} workspace={data} busy={busy} onSave={(values) => run(async () => { const { error } = await supabase.rpc("set_design_maker_profile", values); if (error) throw error; }, `You're set up as a ${words.maker.toLowerCase()}. Open requests show below.`)} />
-      : composing ? <NewRequest category={category} catalogue={data.catalogue} busy={busy} onCancel={() => setComposing(false)} onCreate={async (input) => {
+      : composing ? <NewRequest category={category} catalogue={data.catalogue} busy={busy} initialStart={startWith} onCancel={() => setComposing(false)} onCreate={async (input) => {
           const id = await run(async () => {
             const photoPaths: string[] = [];
             for (const photo of input.photos) photoPaths.push(await uploadImage("requests", photo));
@@ -157,23 +165,43 @@ export default function DesignStudio({ user, signOutPath, category }: { user: { 
           }
         }} />
       : current ? <RequestDetail request={current} view={view} category={category} catalogue={data.catalogue} busy={busy} onBack={() => setSelected("")} run={run} />
-      : <RequestList category={category} view={view} requests={list} maker={data.maker} onOpen={setSelected} onNew={() => setComposing(true)} />}
+      : <RequestList category={category} view={view} requests={list} maker={data.maker} onOpen={setSelected} onNew={(start?: string) => { setStartWith(start ?? "new_install"); setComposing(true); }} />}
   </main>;
 }
 
-function RequestList({ category, view, requests, maker, onOpen, onNew }: { category: Category; view: View; requests: DesignRequest[]; maker: Workspace["maker"]; onOpen: (id: string) => void; onNew: () => void }) {
+const startTiles = [
+  { code: "new_install", title: "New kitchen", line: "Choose your finish and see it in your own room.", art: "cabinets" },
+  { code: "units_bought", title: "Units already bought", line: "Flat-pack units assembled, levelled and fitted.", art: "box" },
+  { code: "repair", title: "Repairs and touch-ups", line: "Doors, hinges, drawers, edging and worktops.", art: "tools" },
+] as const;
+
+function TileArt({ art }: { art: "cabinets" | "box" | "tools" | "suit" }) {
+  if (art === "cabinets") return <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="10" width="104" height="18" rx="2"/><rect x="8" y="44" width="104" height="28" rx="2"/><path d="M8 40h104M34 10v18M60 10v18M86 10v18M34 44v28M60 44v28M86 44v28M28 18v4M54 18v4M80 18v4M106 18v4M28 52h0M30 52v6M56 52v6M82 52v6"/><rect x="66" y="36" width="24" height="4" rx="1"/></svg>;
+  if (art === "box") return <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M20 30l40-16 40 16-40 16z"/><path d="M20 30v32l40 16 40-16V30M60 46v32"/><path d="M40 22l40 16"/><rect x="72" y="52" width="16" height="10" rx="1"/></svg>;
+  if (art === "tools") return <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="16" y="14" width="48" height="56" rx="2"/><path d="M56 26v6M56 52v6M22 42h12"/><path d="M78 64l22-22M96 30a8 8 0 1 0 8 8l-6-2-2-6z"/><path d="M74 20l14 14-4 4-14-14z"/></svg>;
+  return <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M44 8l16 12 16-12 18 8 6 56H20l6-56z"/><path d="M60 20v52M44 8l8 30-8 8M76 8l-8 30 8 8M60 44h0"/><circle cx="60" cy="50" r="1.5"/><circle cx="60" cy="60" r="1.5"/></svg>;
+}
+
+function RequestList({ category, view, requests, maker, onOpen, onNew }: { category: Category; view: View; requests: DesignRequest[]; maker: Workspace["maker"]; onOpen: (id: string) => void; onNew: (start?: string) => void }) {
   const words = copy[category];
   return <section className="ds-list">
-    {view === "buyer" ? <div className="ds-hero">
-      <span>{category === "kitchen" ? "PRECUT UNITS · INSTALLATION · REPAIRS" : "MADE TO MEASURE"}</span>
-      <h1>{category === "kitchen" ? "Get your kitchen fitted or fixed." : "A suit made for you."}</h1>
-      <p>{category === "kitchen" ? "Send photos and rough sizes. See a mockup and a rough price, then compare quotes from installers." : "Pick a style and fabric, add your measurements, and compare quotes from tailors."}</p>
-      <button className="ds-primary" onClick={onNew}>{category === "kitchen" ? "Start a kitchen request" : "Start a suit request"} →</button>
-    </div> : <div className="ds-hero ds-hero-maker"><span>{words.maker.toUpperCase()} DESK · {maker.tradingName}{maker.area ? ` · ${maker.area}` : ""}</span><h1>Requests to quote</h1><p>Open {category === "kitchen" ? "kitchen" : "suit"} requests, your quotes and your jobs.</p></div>}
-    {requests.length === 0 ? <div className="ds-empty">{view === "buyer" ? "No requests yet." : "No open requests right now."}</div>
+    {view === "buyer" ? <>
+      <div className="ds-hero">
+        <span className="ds-eyebrow">{category === "kitchen" ? "Precut units · Installation · Repairs" : "Made to measure"}</span>
+        <h1>{category === "kitchen" ? <>Your kitchen,<br />fitted properly.</> : <>A suit made<br />for you.</>}</h1>
+        <p>{category === "kitchen" ? "Send photos and rough sizes. See a mockup and a rough price, then compare quotes from local installers." : "Pick a style and fabric, add your measurements, and compare quotes from local tailors."}</p>
+        {category === "suit" && <button className="ds-primary" onClick={() => onNew()}>Start a suit request <span aria-hidden="true">→</span></button>}
+      </div>
+      {category === "kitchen" ? <div className="ds-section"><h2>Where are you starting?</h2><p className="ds-sub">Pick one to begin your request.</p>
+        <div className="ds-tiles">{startTiles.map((tile) => <button key={tile.code} className="ds-tile" onClick={() => onNew(tile.code)}><div className="ds-tile-art"><TileArt art={tile.art} /></div><b>{tile.title}</b><small>{tile.line}</small><em>Start <span aria-hidden="true">→</span></em></button>)}</div>
+      </div> : <div className="ds-section"><ol className="ds-steps"><li><b>Style and fabric</b><small>Six styles, six fabrics</small></li><li><b>Your measurements</b><small>Guided, in centimetres</small></li><li><b>Compare tailors</b><small>Price, fittings, timeline</small></li><li><b>Fittings tracked</b><small>From first fitting to collection</small></li></ol></div>}
+      <div className="ds-section"><h2>My requests</h2></div>
+    </> : <div className="ds-hero ds-hero-maker"><span className="ds-eyebrow">{words.maker} desk{maker.tradingName ? ` · ${maker.tradingName}` : ""}{maker.area ? ` · ${maker.area}` : ""}</span><h1>Requests to quote</h1><p>Open {category === "kitchen" ? "kitchen" : "suit"} requests, your quotes and your jobs.</p></div>}
+    {requests.length === 0 ? <div className="ds-empty">{view === "buyer" ? "No requests yet. Your requests and quotes will show here." : "No open requests right now."}</div>
       : <div className="ds-cards">{requests.map((request) => {
         const myQuote = request.quotes.find((quote) => quote.isMine);
         return <button key={request.id} className="ds-card" onClick={() => onOpen(request.id)}>
+          <div className="ds-card-art" aria-hidden="true"><TileArt art={category === "suit" ? "suit" : request.startingPoint === "repair" ? "tools" : request.startingPoint === "units_bought" ? "box" : "cabinets"} /></div>
           <span className="ds-num">{category === "kitchen" ? "KR" : "SR"}-{String(request.requestNumber).padStart(5, "0")}</span>
           <b>{request.title}</b>
           <small>{[label(request.startingPoint), request.areaLabel].filter(Boolean).join(" · ")}</small>
@@ -192,9 +220,9 @@ function Chips({ items, value, onChange }: { items: CatalogueItem[]; value?: str
 }
 
 type NewRequestInput = { photos: string[]; fields: Record<string, unknown> };
-function NewRequest({ category, catalogue, busy, onCancel, onCreate }: { category: Category; catalogue: CatalogueItem[]; busy: boolean; onCancel: () => void; onCreate: (input: NewRequestInput) => void }) {
+function NewRequest({ category, catalogue, busy, initialStart, onCancel, onCreate }: { category: Category; catalogue: CatalogueItem[]; busy: boolean; initialStart?: string; onCancel: () => void; onCreate: (input: NewRequestInput) => void }) {
   const of = (type: string) => catalogue.filter((item) => item.item_type === type);
-  const [start, setStart] = useState("new_install");
+  const [start, setStart] = useState(initialStart ?? "new_install");
   const [photos, setPhotos] = useState<string[]>([]);
   const [selections, setSelections] = useState<Record<string, string>>((): Record<string, string> => category === "kitchen" ? { tier: "budget", door: "white", worktop: "laminate_oak", handle: "bar_steel" } : { style: "two_piece", fabric: "navy_wool" });
   const [length, setLength] = useState("3");
