@@ -141,7 +141,7 @@ alter table public.quotes add column if not exists design_request_id uuid refere
 create index if not exists quotes_design_request_idx on public.quotes(design_request_id) where design_request_id is not null;
 
 -- Helpers
-create or replace function public.design_discipline(p_category text) returns text language sql immutable as $$
+create or replace function public.design_discipline(p_category text) returns text language sql immutable set search_path=public as $$
   select case p_category when 'kitchen' then 'kitchen_installation' when 'suit' then 'tailoring' end
 $$;
 
