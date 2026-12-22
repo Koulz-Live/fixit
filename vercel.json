@@ -5,17 +5,53 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "outputDirectory": "dist",
   "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "X-Frame-Options", "value": "DENY" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-      { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'self' https://uxzqadvbywtzbmsbmugb.supabase.co wss://uxzqadvbywtzbmsbmugb.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" }
-    ] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; connect-src 'self' https://uxzqadvbywtzbmsbmugb.supabase.co wss://uxzqadvbywtzbmsbmugb.supabase.co; img-src 'self' data: blob: https://uxzqadvbywtzbmsbmugb.supabase.co; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        }
+      ]
+    }
   ],
   "rewrites": [
-    { "source": "/api/finance-export", "destination": "/api/finance?scope=export" },
-    { "source": "/api/furniture-work-ai", "destination": "/api/furniture-ai?scope=work" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
-  ]
+    {
+      "source": "/api/finance-export",
+      "destination": "/api/finance?scope=export"
+    },
+    {
+      "source": "/api/furniture-work-ai",
+      "destination": "/api/furniture-ai?scope=work"
+    },
+    {
+      "source": "/api/design-ai",
+      "destination": "/api/furniture-ai?scope=design"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/furniture-ai.ts": {
+      "maxDuration": 120
+    }
+  }
 }

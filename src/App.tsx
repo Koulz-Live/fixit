@@ -10,6 +10,7 @@ import FurnitureWorkStudio from "./FurnitureWorkStudio";
 import LoginPage from "./LoginPage";
 import SecurityConsole from "./SecurityConsole";
 import FinanceConsole from "./FinanceConsole";
+import DesignStudio from "./DesignStudio";
 import { supabase } from "./lib/supabase";
 
 function Protected({ user, children }: { user: User | null; children: React.ReactNode }) {
@@ -42,6 +43,8 @@ export default function App() {
     <Route path="/finance" element={<Protected user={user}>{identity && <FinanceConsole user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/assistant" element={<Protected user={user}>{identity && <TenantAssistant user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/furniture" element={<Protected user={user}>{identity && <FurnitureWorkStudio user={identity} signOutPath="/logout" />}</Protected>} />
+    <Route path="/kitchen" element={<Protected user={user}>{identity && <DesignStudio key="kitchen" category="kitchen" user={identity} signOutPath="/logout" />}</Protected>} />
+    <Route path="/suits" element={<Protected user={user}>{identity && <DesignStudio key="suit" category="suit" user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/marketplace" element={<Protected user={user}>{identity && <MarketplaceApp user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>;
