@@ -175,3 +175,13 @@
 .im-note{font-size:12px;color:#7a4f12;margin:6px 0}
 .im-how{font-size:13px;color:#4f5b55;margin:8px 0 4px}
 .im-src{font-size:11px;color:#6b7570;margin:0}
+
+/* Social sign-in */
+.login-providers{display:grid;gap:8px;margin:4px 0 6px}
+.login-providers button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid rgba(23,34,30,.22);background:#fff;color:#17221e;padding:13px;font-weight:650;cursor:pointer;font-size:13px}
+.login-providers button:disabled{opacity:.55;cursor:not-allowed}
+.login-providers svg{width:18px;height:18px;flex:none}
+.login-or{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:#6a7771;font-size:11px}
+.login-or::before,.login-or::after{content:"";flex:1;height:1px;background:rgba(23,34,30,.16)}
+.login-callback{grid-template-columns:1fr}
+.login-callback a{color:#1f5949;font-weight:700}
