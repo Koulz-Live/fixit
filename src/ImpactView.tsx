@@ -10,7 +10,7 @@ const rand = (minor: number) => new Intl.NumberFormat("en-ZA", { style: "currenc
 const show = (figure: Figure) => figure.unit === "percent" ? `${figure.value}%` : figure.unit === "zar_minor" ? rand(figure.value) : figure.unit === "days" ? `${figure.value} days` : String(figure.value);
 
 const cards: { metric: string; title: string; counted: string; backedBy: string }[] = [
-  { metric: "local_content", title: "Local content of units installed", counted: "Share of installed unit value made in South Africa, against the business plan's local value targets.", backedBy: "Eskom SDL&I annexure (local content); IPAP 2016/17 to 2018/19, p41 (SABS local content specification)" },
+  { metric: "local_content", title: "Local content of units installed", counted: "Share of installed unit value made in South Africa, against the five-year business plan's local value targets.", backedBy: "Eskom SDL&I annexure (local content); IPAP 2016/17 to 2018/19, p41 (SABS local content specification)" },
   { metric: "units_by_origin", title: "Imported and locally made units", counted: "Units installed through Fixit by origin, with their rand value. Imported means 50% or more of production cost is outside South Africa.", backedBy: "Eskom SDL&I annexure (imported goods); IPAP p41 (import monitoring)" },
   { metric: "spend_by_province", title: "Local spend by province", counted: "Rand paid to installers and suppliers based in South Africa, by province.", backedBy: "Eskom SDL&I annexure (local procurement by province); IPAP p40 (75% local procurement target)" },
   { metric: "spend_by_supplier", title: "Spend with small and black-owned businesses", counted: "Share of spend with EMEs, QSEs and larger firms, and with businesses at least 51% black-owned. Totals only.", backedBy: "Eskom SDL&I annexure (EME and QSE definitions); IPAP p49 (Black Industrialists); NDP 2030" },
@@ -37,7 +37,7 @@ function Card({ metric, title, counted, backedBy, figures }: { metric: string; t
     {tiles ? <div className="im-tiles">{figures.map((figure) => <div key={figure.label}><strong>{show(figure)}</strong><small>{figure.label}</small></div>)}</div>
       : metric === "spend_by_province" ? <><Bars figures={provinces} /><Bars figures={shares} /></>
       : percentBars || metric === "units_by_origin" ? <Bars figures={figures} /> : null}
-    {metric === "local_content" && <p className="im-note">Year 1 is import-led in the business plan, so the sample starts low. The Year 2 target is 35%.</p>}
+    {metric === "local_content" && <p className="im-note">Supply starts import-led, so the sample starts low. The Year 1 target is 35%, rising to 80% by Year 5.</p>}
     {metric === "work_supported" && <p className="im-note">An estimate of work supported, not a formal job count.</p>}
     <p className="im-how">{counted}</p>
     <p className="im-src">Backed by: {backedBy}</p>
