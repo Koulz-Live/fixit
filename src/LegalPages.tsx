@@ -26,7 +26,7 @@ export function PrivacyPolicy() {
   return <Shell title="Privacy policy" intro="This page explains what personal information Fixit collects, why we collect it, who we share it with and the choices you have.">
     <h2>Who we are</h2>
     <p>Fixit is operated by {OPERATOR} (company registration {REGISTRATION}), a South African company. For the Protection of Personal Information Act, 2013 (POPIA), {OPERATOR} is the responsible party for the personal information processed through Fixit.</p>
-    <p>Information officer: Khulekani Mncube, Founder. Contact: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+    <p>Information Officer, {OPERATOR}. Contact: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
 
     <h2>What we collect</h2>
     <ul>
