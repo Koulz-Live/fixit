@@ -168,3 +168,7 @@ body{font-family:var(--fx-font);color:var(--fx-ink);-webkit-font-smoothing:antia
 .fx-side nav button{text-transform:none}
 .fx-app .ds-trust{background:#fff;color:var(--fx-ink-2);border-bottom:1px solid var(--fx-line);text-transform:none;letter-spacing:0;font-size:13.5px;padding:12px 20px}
 .fx-app .ds-trust i{background:#f6e7dc;color:var(--fx-clay)}
+.admin-denied :is(small,span,a){color:var(--fx-clay)}
+.admin-denied p{color:var(--fx-ink-2)}
+:is(.control-posture>div>b,.control-posture>div>i,.authority-card code,.fur-overview aside i){color:var(--fx-clay)}
+.authority-card code{border-bottom-color:var(--fx-line)}
