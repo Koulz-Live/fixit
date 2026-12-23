@@ -164,7 +164,6 @@ body{font-family:var(--fx-font);color:var(--fx-ink);-webkit-font-smoothing:antia
 .admin-denied{background:#faf8f5;color:var(--fx-ink)}
 :is(.mp-header button,.welcome-panel button,.no-results button,.artisan-card>footer button,.request-dialog footer button:last-child,.job-profit header button,.fin-entry>button,.ai-generate,.ai-approve,.ai-publish button,.admin-module>header button,.admin-form button,.action-list button,.fur-brief button,.fur-decision button,.fur-complete,.fur-terms button,.fur-milestones article button,.fur-invoice a,.fin-export button,.finance-hero button,.fin-ai button){border-radius:999px;font-family:var(--fx-font);font-size:13px;font-weight:700;letter-spacing:0;text-transform:none}
 :is(.welcome-panel,.finance-hero,.fin-ai,.authority-card,.fin-export) button{background:var(--fx-ink);color:#fff;border:0}
-:is(.mp-main,.fin-main,.soc-main,.ai-main,.admin-main,.fur-main,.access-main) article{border-radius:14px}
 .fx-side nav{border:0;border-radius:0;padding:0;background:none}
 .fx-side nav button{text-transform:none}
 .fx-app .ds-trust{background:#fff;color:var(--fx-ink-2);border-bottom:1px solid var(--fx-line);text-transform:none;letter-spacing:0;font-size:13.5px;padding:12px 20px}

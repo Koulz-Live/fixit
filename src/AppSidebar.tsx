@@ -63,7 +63,7 @@ export default function AppSidebar({ user, signOutPath, title, children }: { use
       <a href="/" className="fx-side-brand" aria-label="Fixit home">FIXIT</a>
       <button type="button" className="fx-side-toggle" aria-expanded={open} aria-controls="fx-side-panel" onClick={() => setOpen((v) => !v)}>{open ? "Close" : "Menu"}</button>
     </div>
-    <div className="fx-side-panel" id="fx-side-panel">
+    <div className="fx-side-panel" id="fx-side-panel" onClick={(e) => { if ((e.target as HTMLElement).closest(".fx-side-sub button")) setOpen(false); }}>
       <nav className="fx-side-nav" aria-label="Fixit">{main.map(link)}</nav>
       {isAdmin && <nav className="fx-side-nav" aria-label="Administration"><small className="fx-side-label">Admin</small>{admin.map(link)}</nav>}
       {children && <div className="fx-side-section">{title && <small className="fx-side-label">{title}</small>}{children}</div>}
