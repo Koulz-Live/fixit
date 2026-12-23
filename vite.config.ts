@@ -4,5 +4,5 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   server: { port: 5173 },
-  build: { outDir: "dist", rollupOptions: { input: { main: "index.html", layoutCheck: "layout-check.html" } } },
+  build: { outDir: "dist" },
 });
