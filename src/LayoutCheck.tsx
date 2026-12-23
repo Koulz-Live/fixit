@@ -7,6 +7,7 @@ import "./furniture.css";
 import "./furniture-work.css";
 import "./design.css";
 import "./theme.css";
+import "./refresh.css";
 import AccessConsole from "../app/access/AccessConsole";
 import MarketplaceApp from "../app/marketplace/MarketplaceApp";
 import TenantAssistant from "./TenantAssistant";
