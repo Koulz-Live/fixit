@@ -8,5 +8,6 @@ import "./furniture-work.css";
 import "./design.css";
 import "./theme.css";
 import "./refresh.css";
+import "./ops.css";
 
 createRoot(document.getElementById("root")!).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>);
