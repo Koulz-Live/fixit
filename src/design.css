@@ -224,7 +224,7 @@
 .im-bars em{font-style:normal;color:var(--ds-muted)}
 .im-bars div{height:10px;background:var(--ds-sand-2);border-radius:999px;overflow:hidden}
 .im-bars i{display:block;height:100%;background:var(--ds-ink);border-radius:999px}
-.im-bars li.im-target i,.im-bars li.im-reference i{background:repeating-linear-gradient(45deg,var(--ds-clay) 0 6px,#d9a58c 6px 12px)}
+.im-bars li.im-row-target i,.im-bars li.im-row-reference i{background:repeating-linear-gradient(45deg,var(--ds-clay) 0 6px,#d9a58c 6px 12px)}
 .im-bars b{font-size:13px;text-align:right;white-space:nowrap}
 .im-bars small{font-weight:400;color:var(--ds-muted)}
 .im-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}

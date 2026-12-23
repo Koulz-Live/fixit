@@ -20,7 +20,7 @@ const cards: { metric: string; title: string; counted: string; backedBy: string 
 
 function Bars({ figures }: { figures: Figure[] }) {
   const max = Math.max(...figures.map((figure) => figure.unit === "percent" ? 100 : figure.value), 1);
-  return <ul className="im-bars">{figures.map((figure) => <li key={figure.label} className={`im-${figure.series}`}>
+  return <ul className="im-bars">{figures.map((figure) => <li key={figure.label} className={`im-row im-row-${figure.series}`}>
     <span>{figure.label}{figure.series !== "sample" ? <em>{figure.series === "target" ? " target" : " reference"}</em> : null}</span>
     <div><i style={{ width: `${Math.max(2, (figure.value / max) * 100)}%` }} /></div>
     <b>{show(figure)}{figure.secondaryValue ? <small> · {rand(figure.secondaryValue)}</small> : null}</b>

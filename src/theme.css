@@ -107,3 +107,4 @@ body{font-family:var(--fx-font);color:var(--fx-ink);-webkit-font-smoothing:antia
 .mp-brand strong{letter-spacing:.16em}
 .mp-nav button.active,.access-nav button.active{background:#fff;color:var(--fx-ink)}
 .mp-nav button.active>span,.access-nav button.active span{color:var(--fx-clay)}
+.mp-sample{margin:16px 0 4px;font-family:var(--fx-font)}
