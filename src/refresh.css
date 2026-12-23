@@ -1,0 +1,59 @@
+/* Fixit look, December 2026 refresh.
+   Cues from the furniture-store designs K chose: a warm cream page, white rounded cards with soft
+   shadows, serif display headings over a clean sans, deep olive for actions and feature bands,
+   warm tan for small labels, and a dark earthy footer. The sidebar keeps its own look (see .fx-side). */
+:root{
+  --fx-ink:#1f1d1a;--fx-ink-2:#4a453e;--fx-muted:#7a7268;--fx-paper:#fff;
+  --fx-sand:#f7f3ec;--fx-sand-2:#efe8dc;--fx-line:#e7dfd2;
+  --fx-clay:#9c6b43;--fx-clay-soft:#f3e8dc;--fx-navy:#3f4b35;--fx-olive:#46553a;--fx-olive-2:#38452e;
+  --fx-earth:#2a251f;--fx-radius:18px;--fx-shadow:0 1px 2px rgba(42,37,31,.05),0 8px 24px rgba(42,37,31,.06);
+  --fx-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --ds-ink:#1f1d1a;--ds-ink-2:#4a453e;--ds-muted:#7a7268;--ds-sand:#f7f3ec;--ds-sand-2:#efe8dc;--ds-line:#e7dfd2;
+  --ds-clay:#9c6b43;--lime:#e3e8d8;--ds-clay-soft:#f3e8dc;--ds-navy:#3f4b35;--ds-radius:18px;
+}
+/* The sidebar stays exactly as it was. */
+.fx-side{--fx-ink:#141414;--fx-ink-2:#3d3a36;--fx-muted:#6b6660;--fx-sand:#f5f1eb;--fx-sand-2:#ece5da;--fx-line:#e4ddd3;--fx-clay:#a8461f}
+
+/* Type: serif display headings, sans for everything else */
+:is(h1,h2):not(.fx-side *){font-family:var(--fx-serif);font-weight:600;letter-spacing:-.01em}
+.fx-hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02}
+.fx-eyebrow,.ds-eyebrow,.fx-mfa-eyebrow{color:var(--fx-clay)}
+
+/* Pages */
+.mp-shell,.fin-shell,.soc-shell,.ai-shell,.admin-shell,.fur-shell,.access-shell,.ds-shell.fx-app,.fx-mfa{background:var(--fx-sand)}
+.fx-home{background:var(--fx-sand)}
+
+/* Actions: deep olive */
+.fx-btn-dark,.ds-primary,.fx-mfa-primary{background:var(--fx-olive);color:#fff;border-color:var(--fx-olive)}
+.fx-btn-dark:hover,.ds-primary:hover,.fx-mfa-primary:hover{background:var(--fx-olive-2)}
+.fx-btn-line{border-color:var(--fx-ink)}
+.fx-btn-line:hover{background:var(--fx-olive);border-color:var(--fx-olive);color:#fff}
+
+/* Cards: white, rounded, soft shadow */
+:is(.authority,.role-grid article,.artisan-card,.fin-assurance,.fin-statement,.fin-entry,.ai-output,.admin-form,.tenant-admin-grid article,.audit-controls article,.ds-card,.ds-workcard,.ds-compare article,.im-card,.lg-head,.fur-upload,.fur-brief,.fur-overview,.fur-decision,.fur-invoice,.welcome-panel,.finance-hero,.control-posture,.fin-ai,.authority-card,.fin-export,.ds-band,.fx-mfa-card){border-radius:var(--fx-radius);border-color:var(--fx-line);box-shadow:var(--fx-shadow);background:#fff}
+.fx-card{border-radius:var(--fx-radius);box-shadow:var(--fx-shadow);border-color:var(--fx-line)}
+.fx-card-media,.fx-card-media img{border-radius:var(--fx-radius) var(--fx-radius) 0 0}
+.fx-hero-media,.fx-hero-media img{border-radius:24px}
+
+/* Round arrow buttons on photo cards */
+.fx-card-body em{border:0;background:var(--fx-olive);color:#fff}
+.fx-card:hover .fx-card-body em{background:var(--fx-olive-2)}
+
+/* Feature strip and step numbers */
+.fx-trust li::before{background:var(--fx-olive)}
+.fx-steps li{border-radius:var(--fx-radius);box-shadow:var(--fx-shadow)}
+.fx-steps span{background:var(--fx-olive)}
+
+/* Feature band and footer */
+.fx-band{background:var(--fx-olive)}
+.fx-band .fx-eyebrow{color:#e6d6bf}
+.fx-footer{background:var(--fx-earth)}
+
+/* Kitchen and suit pages */
+.ds-hero.ds-hero-maker{background:var(--fx-clay-soft)}
+.fx-app .ds-trust i{background:#e8ecdf;color:var(--fx-olive)}
+.ds-hero.ds-hero-photo{border-radius:24px}
+
+/* Sign-in page */
+.login-form h2{font-family:var(--fx-serif)}
+.login-form form>button[type="submit"],.login-form .primary{background:var(--fx-olive)}
