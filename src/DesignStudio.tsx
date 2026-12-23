@@ -52,6 +52,7 @@ const errorText: Record<string, string> = {
   OPENAI_NOT_CONFIGURED: "The AI service is not set up on this deployment.",
   INVALID_SELECTION: "One of the choices is no longer available. Pick again.",
   FORBIDDEN: "You don't have access to that.",
+  "Failed to fetch": "Fixit couldn't reach the server. Check your connection and try again.",
 };
 function problem(cause: unknown) {
   const raw = axios.isAxiosError(cause) ? cause.response?.data?.error ?? cause.message : cause instanceof Error ? cause.message : typeof cause === "object" && cause && "message" in cause ? String((cause as any).message) : "Something went wrong";
@@ -79,7 +80,11 @@ async function optimisePhoto(file: File) {
 async function uploadImage(folder: "requests" | "evidence", dataUrl: string) {
   const { data } = await supabase.auth.getUser();
   if (!data.user) throw new Error("Sign in again to upload photos.");
-  const blob = await (await fetch(dataUrl)).blob();
+  // Decode in place: the site's Content-Security-Policy blocks fetch() on data: URLs.
+  const bytes = atob(dataUrl.slice(dataUrl.indexOf(",") + 1));
+  const buffer = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i += 1) buffer[i] = bytes.charCodeAt(i);
+  const blob = new Blob([buffer], { type: "image/jpeg" });
   const path = `${data.user.id}/${folder}/${crypto.randomUUID()}.jpg`;
   const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { contentType: "image/jpeg" });
   if (error) throw new Error(error.message);
@@ -275,6 +280,7 @@ function NewRequest({ category, catalogue, busy, initialStart, onCancel, onCreat
       </fieldset>
       <fieldset><legend>3 · Rough sizes</legend>
         <div className="ds-row"><label>Wall length (metres)<input inputMode="decimal" value={length} onChange={(event) => setLength(event.target.value)} placeholder="e.g. 3" /></label><label>Number of units (if known)<input inputMode="numeric" value={units} onChange={(event) => setUnits(event.target.value)} placeholder="e.g. 8" /></label></div>
+        {Number(length) > 12 && <p className="ds-sub" role="status">{length} m is long for one wall. Check it's in metres.</p>}
       </fieldset>
       {start !== "repair" && <fieldset><legend>4 · Look and finish</legend>
         {start === "new_install" && <><h3>Unit range</h3><Chips items={of("tier")} value={selections.tier} onChange={pick("tier")} /></>}
