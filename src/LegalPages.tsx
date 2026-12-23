@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 const OPERATOR = "BetaX (Pty) Ltd";
 const REGISTRATION = "2020/940680/07";
-const CONTACT = "khulekani@betax.co.za";
+const CONTACT = "servicedesk@betax.co.za";
 const UPDATED = "23 December 2026";
 
 function Shell({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
