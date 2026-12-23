@@ -127,7 +127,7 @@ body{font-family:var(--fx-font);color:var(--fx-ink);-webkit-font-smoothing:antia
 .fx-side-label{display:block;padding:0 12px 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fx-muted)}
 .fx-side-section{border-top:1px solid var(--fx-line);padding-top:18px;display:grid;gap:10px}
 .fx-side-sub{display:grid;gap:2px}
-.fx-side-sub button{display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:none;padding:9px 12px;border-radius:10px;font:600 14px/1.3 var(--fx-font);color:var(--fx-ink-2);cursor:pointer}
+.fx-side-sub button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:none;padding:9px 12px;border-radius:10px;font:600 14px/1.3 var(--fx-font);color:var(--fx-ink-2);cursor:pointer}
 .fx-side-sub button:hover{background:var(--fx-sand)}
 .fx-side-sub button.active{background:var(--fx-sand-2);color:var(--fx-ink);font-weight:700}
 .fx-side-sub b{background:var(--fx-clay);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}
@@ -165,3 +165,5 @@ body{font-family:var(--fx-font);color:var(--fx-ink);-webkit-font-smoothing:antia
 :is(.mp-header button,.welcome-panel button,.no-results button,.artisan-card>footer button,.request-dialog footer button:last-child,.job-profit header button,.fin-entry>button,.ai-generate,.ai-approve,.ai-publish button,.admin-module>header button,.admin-form button,.action-list button,.fur-brief button,.fur-decision button,.fur-complete,.fur-terms button,.fur-milestones article button,.fur-invoice a,.fin-export button,.finance-hero button,.fin-ai button){border-radius:999px;font-family:var(--fx-font);font-size:13px;font-weight:700;letter-spacing:0;text-transform:none}
 :is(.welcome-panel,.finance-hero,.fin-ai,.authority-card,.fin-export) button{background:var(--fx-ink);color:#fff;border:0}
 :is(.mp-main,.fin-main,.soc-main,.ai-main,.admin-main,.fur-main,.access-main) article{border-radius:14px}
+.fx-side nav{border:0;border-radius:0;padding:0;background:none}
+.fx-side nav button{text-transform:none}
