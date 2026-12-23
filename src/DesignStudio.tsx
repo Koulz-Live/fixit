@@ -471,7 +471,11 @@ function JobPanel({ request, urls, busy, run }: { request: DesignRequest; urls: 
 
 function MakerProfile({ category, workspace, busy, onSave }: { category: Category; workspace: Workspace; busy: boolean; onSave: (values: Record<string, unknown>) => void }) {
   const words = copy[category];
-  const [name, setName] = useState(workspace.maker.tradingName?.replace(/ Artisan Services$/, "") ?? "");
+  const [name, setName] = useState(() => {
+    // Don't suggest the auto-made "<person> Artisan Services" name: buyers see this name on quotes.
+    const current = workspace.maker.tradingName ?? "";
+    return / Artisan Services$/.test(current) ? "" : current;
+  });
   const [categories, setCategories] = useState<Category[]>(() => Array.from(new Set([...(workspace.maker.categories ?? []), category])));
   const [province, setProvince] = useState("Gauteng");
   const [city, setCity] = useState("");
