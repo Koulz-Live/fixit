@@ -12,6 +12,7 @@ import AuthCallback from "./AuthCallback";
 import SecurityConsole from "./SecurityConsole";
 import FinanceConsole from "./FinanceConsole";
 import DesignStudio from "./DesignStudio";
+import { DataDeletion, PrivacyPolicy } from "./LegalPages";
 import { supabase } from "./lib/supabase";
 
 function Protected({ user, children }: { user: User | null; children: React.ReactNode }) {
@@ -39,6 +40,8 @@ export default function App() {
     <Route path="/login" element={user ? <Navigate to="/marketplace" replace /> : <LoginPage />} />
     <Route path="/logout" element={<Logout />} />
     <Route path="/auth/callback" element={<AuthCallback />} />
+    <Route path="/privacy" element={<PrivacyPolicy />} />
+    <Route path="/data-deletion" element={<DataDeletion />} />
     <Route path="/access" element={<Protected user={user}>{identity && <AccessConsole user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/admin" element={<Protected user={user}>{identity && <AdminPortal user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/security" element={<Protected user={user}>{identity && <SecurityConsole user={identity} signOutPath="/logout" />}</Protected>} />
