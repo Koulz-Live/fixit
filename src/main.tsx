@@ -6,5 +6,6 @@ import "../app/globals.css";
 import "./furniture.css";
 import "./furniture-work.css";
 import "./design.css";
+import "./theme.css";
 
 createRoot(document.getElementById("root")!).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>);

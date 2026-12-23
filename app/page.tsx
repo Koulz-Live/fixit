@@ -1,5 +1,74 @@
-import{useEffect,useState}from"react";
-const clientSteps=["Snap or describe the problem","Compare transparent quotes","Track the job and evidence","Pay with confidence"];
-const artisanSteps=["Build a trusted profile","Quote the right opportunities","Run jobs and collect evidence","Grow a financial track record"];
-const trades=["UPHOLSTERED FURNITURE","WOOD FURNITURE","OFFICE FURNITURE","BUILT-IN UNITS","OUTDOOR FURNITURE","ANTIQUES & RESTORATION"];
-export default function Home(){const[mode,setMode]=useState<"client"|"artisan">("client");const[word,setWord]=useState(0);useEffect(()=>{const timer=setInterval(()=>setWord(x=>(x+1)%3),2600);return()=>clearInterval(timer)},[]);const words=["Problem solved.","Get things done.","Snap it. We’ll fix it."];return <main className="lp" id="top"><nav className="lp-nav"><a className="lp-logo" href="#top"><i>F</i><strong>FIXIT</strong></a><div className="lp-links"><a href="/kitchen">Kitchens</a><a href="#how">How it works</a><a href="#trust">Why Fixit</a><a href="#artisans">For artisans</a></div><div className="lp-nav-actions"><a href="/login">Sign in</a><a className="lp-pill" href="/login?mode=signup">Join Fixit <span>↗</span></a></div></nav><section className="lp-hero"><div className="lp-glow lp-glow-a"/><div className="lp-glow lp-glow-b"/><div className="lp-hero-copy"><div className="lp-kicker"><span/>TRUSTED WORK. CLEAR OUTCOMES.</div><h1>Whatever needs doing,<br/><span className="lp-word" key={word}>{words[word]}</span></h1><p>Describe it. Snap it. Send it. Fixit connects clients with skilled local artisans—and keeps every quote, job and payment beautifully clear.</p><div className="lp-hero-actions"><a className="lp-primary" href="/login?mode=signup">I need something fixed <span>→</span></a><a className="lp-secondary" href="#artisans">I’m an artisan <span>↘</span></a></div><div className="lp-proof"><div><b>4.8</b><span>average rating</span></div><div><b>100%</b><span>evidence-led jobs</span></div><div><b>ZA</b><span>built for local work</span></div></div></div><div className="lp-phone-wrap"><div className="lp-orbit"><span>PROBLEM</span><span>SOLVED</span></div><div className="lp-phone"><header><div><i>F</i><b>FIXIT</b></div><span>•••</span></header><div className="lp-camera"><div className="lp-scan-line"/><div className="lp-pipe"><i/><i/><i/></div><span>AI SERVICE ASSISTANT</span><b>We found a likely<br/>plumbing issue.</b><small>Review the details before publishing.</small></div><div className="lp-draft"><span>NEW REQUEST · DRAFT</span><strong>Leak below kitchen sink</strong><p>Plumbing · Urgent · Sandton</p><button>Review & publish →</button></div></div><div className="lp-float-card lp-float-one"><i>✓</i><span><b>Artisan verified</b><small>Trade & identity checked</small></span></div><div className="lp-float-card lp-float-two"><b>R</b><span><strong>3 quotes ready</strong><small>Compare scope, not guesswork</small></span></div></div></section><div className="lp-marquee"><div>{[...trades,...trades].map((t,i)=><span key={i}>{t}<i>✦</i></span>)}</div></div><section className="lp-switch" id="how"><div className="lp-section-title"><span>ONE PLATFORM · TWO SIDES</span><h2>Built for the person with<br/>the problem—and the person<br/>who can solve it.</h2></div><div className="lp-mode-tabs"><button className={mode==="client"?"active":""} onClick={()=>setMode("client")}><span>01</span>I’m a client</button><button className={mode==="artisan"?"active":""} onClick={()=>setMode("artisan")}><span>02</span>I’m an artisan</button></div><div className={`lp-mode-panel ${mode}`}><div><span>{mode==="client"?"GET THINGS DONE":"BUILD THE BUSINESS BEHIND YOUR CRAFT"}</span><h3>{mode==="client"?"From “something’s wrong” to problem solved.":"Good work deserves a track record."}</h3><p>{mode==="client"?"No trade knowledge required. Tell Fixit what you see and our assistant helps turn it into a clear request artisans can quote properly.":"Find work, send professional quotes, manage evidence and turn every completed job into credible financial history."}</p><a href="/login?mode=signup">{mode==="client"?"Create a client account":"Join as an artisan"} →</a></div><ol>{(mode==="client"?clientSteps:artisanSteps).map((step,i)=><li key={step}><span>0{i+1}</span><b>{step}</b><i>↗</i></li>)}</ol></div></section><section className="lp-snap" id="trust"><div className="lp-snap-visual"><div className="lp-rings"><i/><i/><i/></div><div className="lp-snap-card"><span>SNAP → STRUCTURE → SOLVE</span><div className="lp-photo-icon">⌁<i/></div><b>“There’s water<br/>under the sink.”</b><small>Photo + plain language</small></div><div className="lp-ai-card"><span>FIXIT ASSISTANT</span><b>Plumbing · Urgent</b><p>Scope, access, safety and budget questions prepared.</p><i>YOU APPROVE</i></div></div><div className="lp-snap-copy"><span>SNAP IT AND WE WILL FIX IT</span><h2>You see a problem.<br/>Fixit sees the next steps.</h2><p>Our AI assistant helps clients describe work clearly while keeping people accountable. It never selects an artisan or approves spending for you.</p><ul><li><i>01</i><span><b>Better requests</b><small>Clear scope means better quotes.</small></span></li><li><i>02</i><span><b>Smarter comparisons</b><small>See exclusions, warranties and unusual costs.</small></span></li><li><i>03</i><span><b>Visible progress</b><small>Milestones, evidence and decisions in one place.</small></span></li></ul></div></section><section className="lp-trust"><span>BUILT-IN CONFIDENCE</span><h2>Less uncertainty.<br/>More work done right.</h2><div><article><i>01</i><h3>Verified people</h3><p>Separate identities, tenant workspaces and artisan verification create stronger foundations for trust.</p></article><article><i>02</i><h3>Clear money</h3><p>Quotes, invoices, expenses and job history stay connected—without financial guesswork.</p></article><article><i>03</i><h3>Proof of progress</h3><p>Milestones, checklists and evidence turn “almost done” into an accountable shared record.</p></article><article><i>04</i><h3>You stay in control</h3><p>AI drafts and explains. Clients and artisans review, approve and remain accountable.</p></article></div></section><section className="lp-artisan" id="artisans"><div className="lp-artisan-copy"><span>FOR SOUTH AFRICAN ARTISANS</span><h2>Turn skilled hands<br/>into a stronger business.</h2><p>Fixit helps your work speak for itself—from the first quote to the financial history investors and lenders can understand.</p><a href="/login?mode=signup">Start building your profile <span>→</span></a><div><b>No subscription to join</b><b>Your clients stay yours</b><b>Your history compounds</b></div></div><div className="lp-ledger"><header><span>FIXIT BUSINESS</span><b>Management snapshot</b><i>LIVE</i></header><div className="lp-revenue"><span>REVENUE · AUGUST</span><strong>R 48,900</strong><small>+18.4% from last month</small></div><div className="lp-chart">{[34,52,43,68,61,84,75,92].map((h,i)=><i key={i} style={{height:`${h}%`}}/>)}</div><footer><div><span>GROSS MARGIN</span><b>38.6%</b></div><div><span>JOBS COMPLETE</span><b>18</b></div><div><span>RECEIVABLES</span><b>R 21,350</b></div></footer></div></section><section className="lp-final"><div className="lp-burst"><i/><i/><i/><i/></div><span>READY WHEN YOU ARE</span><h2>One less problem.<br/>One more thing done.</h2><p>Join the trusted marketplace for clear work, capable people and accountable outcomes.</p><div><a href="/login?mode=signup">Get something fixed →</a><a href="/login?mode=signup">Grow your artisan business ↗</a></div></section><footer className="lp-footer"><a className="lp-logo" href="#top"><i>F</i><strong>FIXIT</strong></a><p>Problem solved. Work recorded. Business built.</p><div><a href="/login">Sign in</a><a href="/marketplace">Marketplace</a><a href="/admin">Admin</a><a href="/privacy">Privacy</a><a href="/data-deletion">Delete your data</a></div><small>© 2026 Fixit · South Africa</small></footer></main>}
+import { photoCredits, photos } from "../src/lib/photos";
+
+const projects = [
+  { href: "/kitchen", title: "Kitchens", line: "New units fitted, flat-packs assembled, repairs and touch-ups.", photo: photos.kitchenUnits },
+  { href: "/suits", title: "Suits", line: "Made to measure by local tailors, with fittings tracked.", photo: photos.suit },
+  { href: "/furniture", title: "Furniture repairs", line: "Upholstery, wood, built-ins and restoration.", photo: photos.sofa },
+];
+
+const steps = [
+  { title: "Send photos and sizes", line: "A few photos and rough measurements are enough to start." },
+  { title: "See a mockup and a rough price", line: "Fixit's AI shows the finish in your room with a price range." },
+  { title: "Compare local quotes", line: "Installers and tailors quote on the same clear brief." },
+  { title: "Accept and track the job", line: "Every step, photo and payment stays in one place." },
+];
+
+function Img({ photo, className, eager }: { photo: (typeof photos)[keyof typeof photos]; className?: string; eager?: boolean }) {
+  return <img className={className} src={photo.src} alt={photo.alt} loading={eager ? "eager" : "lazy"} decoding="async" />;
+}
+
+export default function Home() {
+  return <main className="fx-home" id="top">
+    <div className="fx-utility"><span>Kitchen installation, suits and furniture repairs across South Africa</span><a href="/login">Sign in</a></div>
+    <header className="fx-header">
+      <div className="fx-header-row">
+        <a className="fx-wordmark" href="#top" aria-label="Fixit home">FIXIT</a>
+        <nav className="fx-nav" aria-label="Main"><a href="/kitchen">Kitchens</a><a href="/suits">Suits</a><a href="/furniture">Furniture repairs</a><a href="#makers">For installers</a></nav>
+        <div className="fx-header-actions"><a className="fx-link" href="/login">Sign in</a><a className="fx-btn fx-btn-dark" href="/login?mode=signup">Get started</a></div>
+      </div>
+      <ul className="fx-trust" aria-label="Why Fixit"><li>Mockup and rough price before quotes</li><li>Compare local quotes side by side</li><li>Every job tracked step by step</li></ul>
+    </header>
+
+    <section className="fx-hero">
+      <div className="fx-hero-copy">
+        <span className="fx-eyebrow">Kitchens · Installation · Repairs</span>
+        <h1>Your kitchen,<br />fitted properly.</h1>
+        <p>Send a few photos of your room. See your new kitchen and a rough price, then choose from local installers who quote on the same clear brief.</p>
+        <div className="fx-actions"><a className="fx-btn fx-btn-dark" href="/kitchen">Start a kitchen request <span aria-hidden="true">→</span></a><a className="fx-btn fx-btn-line" href="/suits">Order a suit</a></div>
+      </div>
+      <div className="fx-hero-media"><Img photo={photos.kitchenDark} eager /></div>
+    </section>
+
+    <section className="fx-section" aria-labelledby="fx-projects">
+      <div className="fx-section-head"><h2 id="fx-projects">Start a project</h2><p>Pick what you need. Each one starts with photos and ends with the work done.</p></div>
+      <div className="fx-cards">{projects.map((item) => <a key={item.href} className="fx-card" href={item.href}>
+        <div className="fx-card-media"><Img photo={item.photo} /></div>
+        <div className="fx-card-body"><b>{item.title}</b><small>{item.line}</small><em>Start <span aria-hidden="true">→</span></em></div>
+      </a>)}</div>
+    </section>
+
+    <section className="fx-section fx-sand" aria-labelledby="fx-how">
+      <div className="fx-section-head"><h2 id="fx-how">How Fixit works</h2><p>Clear from the first photo to the final fitting.</p></div>
+      <ol className="fx-steps">{steps.map((step, i) => <li key={step.title}><span>{i + 1}</span><b>{step.title}</b><small>{step.line}</small></li>)}</ol>
+    </section>
+
+    <section className="fx-band" id="makers" aria-labelledby="fx-makers">
+      <div className="fx-band-media"><Img photo={photos.carpenter} /></div>
+      <div className="fx-band-copy">
+        <span className="fx-eyebrow">For installers and tailors</span>
+        <h2 id="fx-makers">Quote on clear briefs. Build your track record.</h2>
+        <p>Every request arrives with photos, sizes and an AI work card, so you can price it properly. Each finished job adds to a record your clients and lenders can trust.</p>
+        <a className="fx-btn fx-btn-light" href="/login?mode=signup&amp;role=artisan">Join as an installer <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <footer className="fx-footer">
+      <div className="fx-footer-row">
+        <a className="fx-wordmark" href="#top">FIXIT</a>
+        <nav aria-label="Footer"><a href="/kitchen">Kitchens</a><a href="/suits">Suits</a><a href="/furniture">Furniture repairs</a><a href="/marketplace">Marketplace</a><a href="/login">Sign in</a><a href="/privacy">Privacy</a><a href="/data-deletion">Delete your data</a></nav>
+      </div>
+      <p className="fx-credits">Photos: {photoCredits.map((photo, i) => <span key={photo.page}>{i ? ", " : ""}<a href={photo.page} rel="noopener noreferrer" target="_blank">{photo.credit}</a> ({photo.source})</span>)}.</p>
+      <small>© 2026 Fixit · South Africa</small>
+    </footer>
+  </main>;
+}

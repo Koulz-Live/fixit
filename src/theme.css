@@ -1,0 +1,109 @@
+/* Fixit design system: one set of colours, type and shapes for every page.
+   Retail look: white pages, near-black type and buttons, warm sand panels, one clay accent,
+   rounded photo cards, spaced capitals for small labels. Loaded last, so it wins over older page styles. */
+:root{
+  --fx-ink:#141414;--fx-ink-2:#3d3a36;--fx-muted:#6b6660;--fx-paper:#fff;--fx-sand:#f5f1eb;--fx-sand-2:#ece5da;
+  --fx-line:#e4ddd3;--fx-clay:#a8461f;--fx-clay-soft:#f6e7df;--fx-navy:#1d2742;--fx-ok:#2f6b4f;--fx-warn:#8a5a0b;
+  --fx-radius:14px;--fx-radius-sm:10px;--fx-pill:999px;
+  --fx-font:"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  /* Older pages read these names; point them at the same palette and type. */
+  --ink:var(--fx-ink);--paper:var(--fx-sand);--green:var(--fx-navy);--lime:#f1d3c2;--line:rgba(20,20,20,.12);
+  --font-sans:var(--fx-font);--font-mono:var(--fx-font);
+}
+body{font-family:var(--fx-font);color:var(--fx-ink);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--fx-clay);outline-offset:2px}
+
+/* Shared buttons and labels */
+.fx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:var(--fx-pill);font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--fx-ink);transition:background .15s,color .15s}
+.fx-btn-dark{background:var(--fx-ink);color:#fff}.fx-btn-dark:hover{background:#2b2926}
+.fx-btn-line{background:transparent;color:var(--fx-ink)}.fx-btn-line:hover{background:var(--fx-ink);color:#fff}
+.fx-btn-light{background:#fff;color:var(--fx-ink);border-color:#fff}.fx-btn-light:hover{background:var(--fx-sand)}
+.fx-link{color:var(--fx-ink);font-weight:600;text-decoration:none;font-size:14px}.fx-link:hover{text-decoration:underline}
+.fx-eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fx-clay)}
+.fx-wordmark{font-size:22px;font-weight:800;letter-spacing:.16em;color:var(--fx-ink);text-decoration:none}
+
+/* Home page */
+.fx-home{background:#fff;color:var(--fx-ink);font:16px/1.55 var(--fx-font);min-height:100vh}
+.fx-home img{display:block;width:100%;height:100%;object-fit:cover;background:var(--fx-sand)}
+.fx-utility{display:flex;justify-content:space-between;gap:12px;padding:8px 20px;background:var(--fx-ink);color:#e9e5df;font-size:12px}
+.fx-utility a{color:#fff}
+.fx-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--fx-line)}
+.fx-header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:14px 20px}
+.fx-nav{display:none;gap:4px;border:0;padding:0;border-radius:0}
+.fx-nav a{padding:10px 12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fx-ink-2);text-decoration:none;border-bottom:2px solid transparent}
+.fx-nav a:hover{color:var(--fx-ink);border-bottom-color:var(--fx-clay)}
+.fx-header-actions{display:flex;align-items:center;gap:14px}
+.fx-header-actions .fx-btn{min-height:40px;padding:0 16px;font-size:14px}
+.fx-header-actions .fx-link{display:none}
+.fx-trust{display:flex;gap:22px;overflow-x:auto;list-style:none;margin:0 auto;padding:9px 20px;max-width:1200px;border-top:1px solid var(--fx-line);font-size:12.5px;color:var(--fx-ink-2);scrollbar-width:none}
+.fx-trust li{flex:none;display:flex;align-items:center;gap:8px}
+.fx-trust li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--fx-clay)}
+.fx-hero{display:grid;gap:22px;max-width:1200px;margin:0 auto;padding:26px 20px 10px}
+.fx-hero h1{font-size:clamp(38px,6.4vw,70px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:10px 0 14px;max-width:none}
+.fx-hero p{color:var(--fx-ink-2);font-size:17px;max-width:520px;margin:0 0 22px}
+.fx-actions{display:flex;flex-wrap:wrap;gap:10px}
+.fx-hero-media{border-radius:var(--fx-radius);overflow:hidden;aspect-ratio:4/3;background:var(--fx-sand)}
+.fx-section{max-width:1200px;margin:0 auto;padding:46px 20px}
+.fx-sand{max-width:none;background:var(--fx-sand)}
+.fx-sand>*{max-width:1160px;margin-left:auto;margin-right:auto}
+.fx-section-head{margin-bottom:22px}
+.fx-section-head h2,.fx-band h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 8px}
+.fx-section-head p{color:var(--fx-muted);margin:0}
+.fx-cards{display:grid;gap:16px}
+.fx-card{display:flex;flex-direction:column;border:1px solid var(--fx-line);border-radius:var(--fx-radius);overflow:hidden;background:#fff;color:var(--fx-ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.fx-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(20,20,20,.08)}
+.fx-card-media{aspect-ratio:3/2;background:var(--fx-sand);overflow:hidden}
+.fx-card-media img{transition:transform .4s}.fx-card:hover .fx-card-media img{transform:scale(1.03)}
+.fx-card-body{display:grid;gap:6px;padding:16px 18px 18px}
+.fx-card-body b{font-size:19px}
+.fx-card-body small{color:var(--fx-muted);font-size:14px}
+.fx-card-body em{justify-self:start;font-style:normal;font-weight:700;font-size:14px;margin-top:6px;padding:7px 16px;border:1.5px solid var(--fx-ink);border-radius:var(--fx-pill)}
+.fx-card:hover .fx-card-body em{background:var(--fx-ink);color:#fff}
+.fx-steps{list-style:none;padding:0;margin:0 auto;display:grid;gap:12px}
+.fx-steps li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;background:#fff;border-radius:var(--fx-radius);padding:16px;border:1px solid var(--fx-line)}
+.fx-steps span{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--fx-ink);color:#fff;font-weight:800}
+.fx-steps b{font-size:16px}.fx-steps small{color:var(--fx-muted);font-size:14px}
+.fx-band{display:grid;background:var(--fx-navy);color:#fff}
+.fx-band-media{min-height:260px;background:#2b3552}
+.fx-band-copy{padding:36px 22px 42px;max-width:620px}
+.fx-band .fx-eyebrow{color:#f1d3c2}
+.fx-band p{color:#d5dbe9;margin:0 0 22px}
+.fx-footer{display:block;background:var(--fx-ink);color:#cfc9c1;padding:34px 20px 28px;font-size:14px}
+.fx-footer-row{display:flex;flex-direction:column;gap:16px;max-width:1200px;margin:0 auto 18px}
+.fx-footer .fx-wordmark{color:#fff}
+.fx-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;border:0;padding:0;border-radius:0}
+.fx-footer a{color:#fff;text-decoration:none}.fx-footer a:hover{text-decoration:underline}
+.fx-credits,.fx-footer small{display:block;max-width:1200px;margin:0 auto 6px;font-size:12px;color:#a9a39b}
+.fx-credits a{color:#d8d2ca}
+@media(min-width:720px){
+  .fx-cards{grid-template-columns:repeat(3,1fr)}
+  .fx-steps{grid-template-columns:repeat(4,1fr)}
+  .fx-steps li{grid-template-columns:1fr;row-gap:8px}.fx-steps span{grid-row:auto}
+  .fx-header-actions .fx-link{display:inline}
+}
+@media(min-width:960px){
+  .fx-nav{display:flex}
+  .fx-hero{grid-template-columns:1fr 1.05fr;align-items:center;gap:48px;padding:48px 20px 24px}
+  .fx-hero-media{aspect-ratio:5/4}
+  .fx-band{grid-template-columns:1fr 1fr}
+  .fx-band-copy{padding:64px 56px;align-self:center}
+  .fx-footer-row{flex-direction:row;align-items:center;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){.fx-card,.fx-card-media img{transition:none}}
+
+/* Kitchen and suit desks: photo banner on the buyer's start page */
+.ds-hero.ds-hero-photo{background-color:var(--fx-sand);background-image:linear-gradient(180deg,rgba(245,241,235,.96) 0%,rgba(245,241,235,.9) 55%,rgba(245,241,235,.55) 100%),var(--fx-hero);background-size:cover;background-position:center}
+.ds-hero.ds-hero-photo::after{display:none}
+@media(min-width:900px){.ds-hero.ds-hero-photo{background-image:linear-gradient(90deg,rgba(245,241,235,.98) 0%,rgba(245,241,235,.92) 42%,rgba(245,241,235,0) 78%),var(--fx-hero);min-height:340px}}
+
+/* Sign-in: photo behind the left panel */
+.login-story.login-photo{position:relative;background-color:var(--fx-ink);background-image:linear-gradient(180deg,rgba(20,20,20,.55),rgba(20,20,20,.82)),var(--fx-hero);background-size:cover;background-position:center}
+.login-story .fx-wordmark{color:#fff}
+
+/* Signed-in workspaces (marketplace, access, admin, furniture): same brand, same buttons */
+.mp-shell,.access-shell,.mp-main,.access-main{font-family:var(--fx-font)}
+.mp-shell button,.access-shell button{font-family:var(--fx-font)}
+.mp-brand>span,.access-brand>span{background:#fff;color:var(--fx-ink);border-color:#fff}
+.mp-brand strong{letter-spacing:.16em}
+.mp-nav button.active,.access-nav button.active{background:#fff;color:var(--fx-ink)}
+.mp-nav button.active>span,.access-nav button.active span{color:var(--fx-clay)}

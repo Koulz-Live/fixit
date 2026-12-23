@@ -1,5 +1,5 @@
 .fur-upload > p {
-  color: #748079;
+  color: #817d77;
   font-size: 8px;
   line-height: 1.5;
 }
@@ -29,15 +29,15 @@
 .fur-brief .fur-work-types button {
   width: auto;
   border: 1px solid var(--line);
-  background: #f3efe6;
-  color: #17221e;
+  background: #f5f1eb;
+  color: #141414;
   padding: 9px;
 }
 
 .fur-work-types button.active,
 .fur-brief .fur-work-types button.active {
-  border-color: #1f5949;
-  background: #1f5949;
+  border-color: #1d2742;
+  background: #1d2742;
   color: #fff;
 }
 
@@ -63,7 +63,7 @@
 .fur-site-check p,
 .fur-site-check li,
 .fur-warning {
-  color: #5d665f;
+  color: #68645e;
   font-size: 9px;
   line-height: 1.55;
 }
