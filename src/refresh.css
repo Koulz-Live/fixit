@@ -9,7 +9,7 @@
   --fx-earth:#2a251f;--fx-radius:18px;--fx-shadow:0 1px 2px rgba(42,37,31,.05),0 8px 24px rgba(42,37,31,.06);
   --fx-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
   --ds-ink:#1f1d1a;--ds-ink-2:#4a453e;--ds-muted:#7a7268;--ds-sand:#f7f3ec;--ds-sand-2:#efe8dc;--ds-line:#e7dfd2;
-  --ds-clay:#9c6b43;--ds-clay-soft:#f3e8dc;--ds-navy:#3f4b35;--ds-radius:18px;
+  --ds-clay:#9c6b43;--lime:#e3e8d8;--ds-clay-soft:#f3e8dc;--ds-navy:#3f4b35;--ds-radius:18px;
 }
 /* The sidebar stays exactly as it was. */
 .fx-side{--fx-ink:#141414;--fx-ink-2:#3d3a36;--fx-muted:#6b6660;--fx-sand:#f5f1eb;--fx-sand-2:#ece5da;--fx-line:#e4ddd3;--fx-clay:#a8461f}
