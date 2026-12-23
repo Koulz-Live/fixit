@@ -55,5 +55,8 @@
 .ds-hero.ds-hero-photo{border-radius:24px}
 
 /* Sign-in page */
-.login-form h2{font-family:var(--fx-serif)}
-.login-form form>button[type="submit"],.login-form .primary{background:var(--fx-olive)}
+.login-form{background:var(--fx-sand)}
+.login-form h2{font-family:var(--fx-serif);font-weight:600}
+.login-form form>button{background:var(--fx-olive);border-radius:999px}
+.login-form form>button:hover{background:var(--fx-olive-2)}
+.login-form input,.login-form select{background:#fff;border-color:var(--fx-line)}
