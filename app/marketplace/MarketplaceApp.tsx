@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { api } from "../../src/lib/api";
+import AppSidebar from "../../src/AppSidebar";
 
 type Mode = "client" | "artisan";
 type Workspace = { assignments: Array<{ tenantId: string; tenantName: string; tenantType: string; roleCode: string }>; requests: Array<{ id: string; title: string; discipline: string; areaLabel: string; status: string; budgetMinMinor: number; budgetMaxMinor: number }>; featureFlags: Record<string, boolean> };
@@ -16,8 +17,8 @@ const artisans = [
   { id: "a6", name: "Sisonke Solar & Power", initials: "SS", discipline: "Electrical", skills: ["Solar", "Backup power", "Compliance"], area: "Gauteng", rate: 750, jobs: 143, rating: 4.8, reviews: 108, verified: true, available: "Fri, 7 Aug", color: "#8eb4da" },
 ];
 
-const clientNav = ["Dashboard", "Kitchens", "Suits", "Furniture repairs", "AI assistant", "Find artisans", "Shortlist", "Requests", "Quotes", "Jobs", "Invoices", "Reviews"];
-const artisanNav = ["Dashboard", "Kitchens", "Suits", "Furniture repairs", "Profile", "Opportunities", "Quotes", "Clients", "Jobs", "Calendar", "Time & expenses", "Invoices", "Finance", "Reviews"];
+const clientNav = ["Dashboard", "Find artisans", "Shortlist", "Requests", "Quotes", "Jobs", "Invoices", "Reviews"];
+const artisanNav = ["Dashboard", "Profile", "Opportunities", "Quotes", "Clients", "Jobs", "Calendar", "Time & expenses", "Invoices", "Reviews"];
 
 export default function MarketplaceApp({ user, signOutPath }: { user: { name: string; email: string }; signOutPath: string }) {
   const [mode, setMode] = useState<Mode>("client"); const [section, setSection] = useState("Dashboard"); const [workspace, setWorkspace] = useState<Workspace | null>(null);
@@ -33,13 +34,7 @@ export default function MarketplaceApp({ user, signOutPath }: { user: { name: st
   function toggleShortlist(id: string) { setShortlist((items) => items.includes(id) ? items.filter((x) => x !== id) : [...items, id]); }
 
   return <main className="mp-shell">
-    <aside className="mp-sidebar">
-      <a href="/" className="mp-brand"><span>F</span><strong>FIXIT</strong><small>governed marketplace</small></a>
-      <div className="mode-switch" aria-label="Active role"><button className={mode === "client" ? "active" : ""} onClick={() => switchMode("client")}>Client</button><button className={mode === "artisan" ? "active" : ""} onClick={() => switchMode("artisan")}>Artisan</button></div>
-      <div className="mp-tenant"><span>ACTIVE TENANT</span><strong>{currentTenant?.tenantName ?? "Preparing workspace…"}</strong><small>{mode === "client" ? "user_client" : "user_artisan"} · ZA</small></div>
-      <nav className="mp-nav">{nav.map((item, index) => <button key={item} className={section === item ? "active" : ""} onClick={() => item === "Finance" ? window.location.assign("/finance") : item === "AI assistant" ? window.location.assign("/assistant") : item === "Furniture repairs" ? window.location.assign("/furniture") : item === "Kitchens" ? window.location.assign("/kitchen") : item === "Suits" ? window.location.assign("/suits") : setSection(item)}><span>{String(index + 1).padStart(2, "0")}</span>{item}{item === "Shortlist" && shortlist.length > 0 && <b>{shortlist.length}</b>}</button>)}</nav>
-      <div className="mp-user"><i>{user.name.slice(0, 1).toUpperCase()}</i><span><strong>{user.name}</strong><small>{user.email}</small></span><a href={signOutPath}>↗</a></div>
-    </aside>
+    <AppSidebar user={user} signOutPath={signOutPath} title="Marketplace"><div className="fx-side-switch" aria-label="Active role"><button className={mode === "client" ? "active" : ""} onClick={() => switchMode("client")}>Client</button><button className={mode === "artisan" ? "active" : ""} onClick={() => switchMode("artisan")}>Artisan</button></div><nav className="fx-side-sub">{nav.map((item) => <button key={item} className={section === item ? "active" : ""} onClick={() => setSection(item)}>{item}{item === "Shortlist" && shortlist.length > 0 && <b>{shortlist.length}</b>}</button>)}</nav></AppSidebar>
     <section className="mp-main">
       <header className="mp-header"><div><span>{mode === "client" ? "Client workspace" : "Artisan business workspace"}</span><h1>{section}</h1></div><div><a href="/access">Access governance</a><button onClick={() => mode === "client" ? setShowRequest(true) : setSection("Opportunities")}>{mode === "client" ? "+ New service request" : "View opportunities →"}</button></div></header>
       {notice && <div className="mp-notice" role="status">{notice}<button onClick={() => setNotice("")}>×</button></div>}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { api } from "./lib/api";
+import AppSidebar from "./AppSidebar";
 
 type Mode = "client" | "artisan";
 type WorkType = "repair" | "assembly" | "installation" | "repair_and_installation";
@@ -124,12 +125,7 @@ export default function FurnitureWorkStudio({ user, signOutPath }: { user: { nam
 
   const milestones = data.milestones?.filter((milestone: any) => milestone.job_id === project?.job_id) ?? [];
   return <main className="fur-shell">
-    <aside className="fur-side">
-      <a href="/marketplace" className="mp-brand"><span>F</span><strong>FIXIT FURNITURE</strong><small>repair · assembly · installation</small></a>
-      <div className="fur-mode"><button className={mode === "client" ? "active" : ""} onClick={() => setMode("client")}>Client</button><button className={mode === "artisan" ? "active" : ""} onClick={() => setMode("artisan")}>Artisan</button></div>
-      <nav><button className="active">01 · Work studio</button><a href="/assistant">02 · AI assistant</a><a href="/finance">03 · Financial statements</a><a href="/marketplace">04 · Marketplace</a></nav>
-      <div className="fur-user"><b>{user.name}</b><small>{user.email}</small><a href={signOutPath}>Sign out ↗</a></div>
-    </aside>
+    <AppSidebar user={user} signOutPath={signOutPath} title="I'm here as"><div className="fx-side-switch"><button className={mode === "client" ? "active" : ""} onClick={() => setMode("client")}>Client</button><button className={mode === "artisan" ? "active" : ""} onClick={() => setMode("artisan")}>Artisan</button></div></AppSidebar>
     <section className="fur-main">
       <header><div><span>ALL FURNITURE TYPES · HUMAN-APPROVED WORK</span><h1>{mode === "client" ? "Furniture work studio" : "Artisan production desk"}</h1></div><div className="fur-status"><i /> AI drafts · Humans approve</div></header>
       {message && <div className="fur-message">{message}<button onClick={() => setMessage("")}>×</button></div>}

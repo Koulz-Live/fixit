@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import axios from "axios";
 import { api } from "./lib/api";
 import { supabase } from "./lib/supabase";
 import { photos } from "./lib/photos";
+import AppSidebar from "./AppSidebar";
 
 // Kitchens (install precut units, repairs) and made-to-measure suits on one request engine:
 // request -> indicative price band -> AI mockup -> maker quotes -> accept -> job milestones.
@@ -137,18 +137,14 @@ export default function DesignStudio({ user, signOutPath, category }: { user: { 
   const current = list.find((request) => request.id === selected);
   const words = copy[category];
 
-  return <main className="ds-shell">
-    <div className="ds-utility"><span>Indicative prices. Quotes from local {words.makers}.</span><span className="ds-me">{user.name} · <a href={signOutPath}>Sign out</a></span></div>
-    <header className="ds-top">
-      <div className="ds-top-row">
-        <Link to="/marketplace" className="ds-brand" aria-label="Fixit home"><b>FIXIT</b><small>{category === "kitchen" ? "kitchens" : "made to measure"}</small></Link>
-        <div className="ds-views" role="tablist" aria-label="Who you are here">
-          <button role="tab" aria-selected={view === "buyer"} className={view === "buyer" ? "active" : ""} onClick={() => setView("buyer")}>My requests</button>
-          <button role="tab" aria-selected={view === "maker"} className={view === "maker" ? "active" : ""} onClick={() => setView("maker")}>{words.maker} desk</button>
-        </div>
+  return <main className="ds-shell fx-app">
+    <AppSidebar user={user} signOutPath={signOutPath} title="I'm here as">
+      <div className="fx-side-switch" role="tablist" aria-label="Who you are here">
+        <button role="tab" aria-selected={view === "buyer"} className={view === "buyer" ? "active" : ""} onClick={() => setView("buyer")}>Buyer</button>
+        <button role="tab" aria-selected={view === "maker"} className={view === "maker" ? "active" : ""} onClick={() => setView("maker")}>{words.maker}</button>
       </div>
-      <nav className="ds-cats" aria-label="Categories"><Link className={category === "kitchen" ? "active" : ""} to="/kitchen">Kitchens</Link><Link className={category === "suit" ? "active" : ""} to="/suits">Suits</Link><Link to="/furniture">Repairs</Link><Link to="/marketplace">Marketplace</Link></nav>
-    </header>
+    </AppSidebar>
+    <div className="ds-page">
     <div className="ds-trust" aria-label="How Fixit works">
       <span><i aria-hidden="true">✓</i>Rough price before quotes</span>
       <span><i aria-hidden="true">✓</i>Compare {words.makers} side by side</span>
@@ -172,6 +168,7 @@ export default function DesignStudio({ user, signOutPath, category }: { user: { 
         }} />
       : current ? <RequestDetail request={current} view={view} category={category} catalogue={data.catalogue} busy={busy} onBack={() => setSelected("")} run={run} />
       : <RequestList category={category} view={view} requests={list} maker={data.maker} onOpen={setSelected} onNew={(start?: string) => { setStartWith(start ?? "new_install"); setComposing(true); }} />}
+    </div>
   </main>;
 }
 

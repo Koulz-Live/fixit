@@ -108,3 +108,60 @@ body{font-family:var(--fx-font);color:var(--fx-ink);-webkit-font-smoothing:antia
 .mp-nav button.active,.access-nav button.active{background:#fff;color:var(--fx-ink)}
 .mp-nav button.active>span,.access-nav button.active span{color:var(--fx-clay)}
 .mp-sample{margin:16px 0 4px;font-family:var(--fx-font)}
+
+/* ---------- Signed-in pages: one bright shell and sidebar ---------- */
+.mp-shell,.fin-shell,.soc-shell,.ai-shell,.admin-shell,.fur-shell,.access-shell,.ds-shell.fx-app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh;background:#faf8f5;color:var(--fx-ink)}
+.ds-shell.fx-app{padding-bottom:0}
+.ds-page{min-width:0;padding-bottom:72px}
+.fx-side{position:sticky;top:0;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--fx-line);color:var(--fx-ink);font-family:var(--fx-font);display:flex;flex-direction:column;padding:22px 14px 14px;z-index:30}
+.fx-side-top{display:flex;align-items:center;justify-content:space-between;padding:2px 12px 22px}
+.fx-side-brand{font-weight:900;letter-spacing:.24em;font-size:19px;color:var(--fx-ink);text-decoration:none}
+.fx-side-toggle{display:none}
+.fx-side-panel{display:flex;flex-direction:column;gap:20px;flex:1}
+.fx-side-nav{display:grid;gap:2px}
+.fx-side-nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--fx-ink-2);text-decoration:none;font-size:15px;font-weight:600;transition:background .15s}
+.fx-side-nav a svg{width:20px;height:20px;flex:none;color:var(--fx-muted)}
+.fx-side-nav a:hover{background:var(--fx-sand)}
+.fx-side-nav a.active{background:var(--fx-sand-2);color:var(--fx-ink);font-weight:700}
+.fx-side-nav a.active svg{color:var(--fx-clay)}
+.fx-side-label{display:block;padding:0 12px 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fx-muted)}
+.fx-side-section{border-top:1px solid var(--fx-line);padding-top:18px;display:grid;gap:10px}
+.fx-side-sub{display:grid;gap:2px}
+.fx-side-sub button{display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:none;padding:9px 12px;border-radius:10px;font:600 14px/1.3 var(--fx-font);color:var(--fx-ink-2);cursor:pointer}
+.fx-side-sub button:hover{background:var(--fx-sand)}
+.fx-side-sub button.active{background:var(--fx-sand-2);color:var(--fx-ink);font-weight:700}
+.fx-side-sub b{background:var(--fx-clay);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}
+.fx-side-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--fx-sand);border-radius:999px;padding:4px;margin:0 6px}
+.fx-side-switch button{border:0;background:none;border-radius:999px;padding:8px 6px;font:700 13px var(--fx-font);color:var(--fx-ink-2);cursor:pointer}
+.fx-side-switch button.active{background:#fff;color:var(--fx-ink);box-shadow:0 1px 3px rgba(20,20,20,.14)}
+.fx-side-chip{margin:0 6px;padding:10px 12px;border:1px solid var(--fx-line);border-radius:12px;display:grid;gap:2px}
+.fx-side-chip small{font-size:12px;color:var(--fx-muted)}.fx-side-chip strong{font-size:14px}
+.fx-side-note{margin:0 12px;font-size:12.5px;line-height:1.45;color:var(--fx-muted)}
+.fx-side-user{margin-top:auto;display:grid;grid-template-columns:38px minmax(0,1fr);gap:2px 10px;align-items:center;padding:14px 8px 4px;border-top:1px solid var(--fx-line)}
+.fx-side-user i{grid-row:1/3;width:38px;height:38px;border-radius:50%;background:var(--fx-clay);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.fx-side-user span{display:grid;min-width:0}
+.fx-side-user strong{font-size:14px}
+.fx-side-user small{font-size:12px;color:var(--fx-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-side-user a{grid-column:2;font-size:13px;font-weight:700;color:var(--fx-clay);text-decoration:none}
+.fx-side-user a:hover{text-decoration:underline}
+@media(max-width:900px){
+  .mp-shell,.fin-shell,.soc-shell,.ai-shell,.admin-shell,.fur-shell,.access-shell,.ds-shell.fx-app{display:block}
+  .fx-side{position:sticky;top:0;height:auto;max-height:100vh;padding:10px 14px;border-right:0;border-bottom:1px solid var(--fx-line)}
+  .fx-side-top{padding:4px 2px}
+  .fx-side-toggle{display:inline-flex;align-items:center;border:1px solid var(--fx-line);background:#fff;border-radius:999px;padding:8px 16px;font:700 13px var(--fx-font);color:var(--fx-ink);cursor:pointer}
+  .fx-side-panel{display:none;padding:12px 0 6px}
+  .fx-side.open .fx-side-panel{display:flex}
+}
+
+/* Bright main areas: the old dark panels become white cards */
+:is(.mp-main,.fin-main,.soc-main,.ai-main,.admin-main,.fur-main,.access-main){font-family:var(--fx-font)}
+:is(.welcome-panel,.finance-hero,.control-posture,.fin-ai,.authority-card,.fur-overview aside,.fin-export,.ds-band){background:#fff;color:var(--fx-ink);border:1px solid var(--fx-line);border-radius:16px;box-shadow:0 1px 2px rgba(20,20,20,.04)}
+:is(.welcome-panel,.finance-hero,.control-posture,.fin-ai,.authority-card,.fur-overview aside,.fin-export,.ds-band) :is(p,span,small,h1,h2,h3,h4,strong,b,li,em,label,dt,dd,div){color:inherit}
+:is(.welcome-panel,.finance-hero,.control-posture,.fin-ai,.authority-card,.fur-overview aside,.fin-export,.ds-band) :is(small,p){color:var(--fx-ink-2)}
+.bom-price>div{background:var(--fx-sand-2);color:var(--fx-ink)}
+.ds-hero.ds-hero-maker{background:#f6e7dc;color:var(--fx-ink)}
+.ds-hero.ds-hero-maker :is(h1,h2,p,span){color:inherit}
+.admin-denied{background:#faf8f5;color:var(--fx-ink)}
+:is(.mp-header button,.welcome-panel button,.no-results button,.artisan-card>footer button,.request-dialog footer button:last-child,.job-profit header button,.fin-entry>button,.ai-generate,.ai-approve,.ai-publish button,.admin-module>header button,.admin-form button,.action-list button,.fur-brief button,.fur-decision button,.fur-complete,.fur-terms button,.fur-milestones article button,.fur-invoice a,.fin-export button,.finance-hero button,.fin-ai button){border-radius:999px;font-family:var(--fx-font);font-size:13px;font-weight:700;letter-spacing:0;text-transform:none}
+:is(.welcome-panel,.finance-hero,.fin-ai,.authority-card,.fin-export) button{background:var(--fx-ink);color:#fff;border:0}
+:is(.mp-main,.fin-main,.soc-main,.ai-main,.admin-main,.fur-main,.access-main) article{border-radius:14px}
