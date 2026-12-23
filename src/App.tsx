@@ -8,6 +8,7 @@ import TenantAssistant from "./TenantAssistant";
 import AdminPortal from "./AdminPortal";
 import FurnitureWorkStudio from "./FurnitureWorkStudio";
 import LoginPage from "./LoginPage";
+import AuthCallback from "./AuthCallback";
 import SecurityConsole from "./SecurityConsole";
 import FinanceConsole from "./FinanceConsole";
 import DesignStudio from "./DesignStudio";
@@ -37,6 +38,7 @@ export default function App() {
     <Route path="/" element={<Home />} />
     <Route path="/login" element={user ? <Navigate to="/marketplace" replace /> : <LoginPage />} />
     <Route path="/logout" element={<Logout />} />
+    <Route path="/auth/callback" element={<AuthCallback />} />
     <Route path="/access" element={<Protected user={user}>{identity && <AccessConsole user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/admin" element={<Protected user={user}>{identity && <AdminPortal user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/security" element={<Protected user={user}>{identity && <SecurityConsole user={identity} signOutPath="/logout" />}</Protected>} />
