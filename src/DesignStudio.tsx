@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { api } from "./lib/api";
 import { supabase } from "./lib/supabase";
+import { photos } from "./lib/photos";
 
 // Kitchens (install precut units, repairs) and made-to-measure suits on one request engine:
 // request -> indicative price band -> AI mockup -> maker quotes -> accept -> job milestones.
@@ -186,7 +187,7 @@ function RequestList({ category, view, requests, maker, onOpen, onNew }: { categ
   const words = copy[category];
   return <section className="ds-list">
     {view === "buyer" ? <>
-      <div className="ds-hero">
+      <div className="ds-hero ds-hero-photo" style={{ ["--fx-hero" as string]: `url("${(category === "kitchen" ? photos.kitchenUnits : photos.suit).src}")` }}>
         <span className="ds-eyebrow">{category === "kitchen" ? "Precut units · Installation · Repairs" : "Made to measure"}</span>
         <h1>{category === "kitchen" ? <>Your kitchen,<br />fitted properly.</> : <>A suit made<br />for you.</>}</h1>
         <p>{category === "kitchen" ? "Send photos and rough sizes. See a mockup and a rough price, then compare quotes from local installers." : "Pick a style and fabric, add your measurements, and compare quotes from local tailors."}</p>
