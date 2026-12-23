@@ -12,6 +12,7 @@ import AuthCallback from "./AuthCallback";
 import SecurityConsole from "./SecurityConsole";
 import FinanceConsole from "./FinanceConsole";
 import DesignStudio from "./DesignStudio";
+import AdminMfaGate from "./AdminMfaGate";
 import { DataDeletion, PrivacyPolicy } from "./LegalPages";
 import { supabase } from "./lib/supabase";
 
@@ -42,9 +43,9 @@ export default function App() {
     <Route path="/auth/callback" element={<AuthCallback />} />
     <Route path="/privacy" element={<PrivacyPolicy />} />
     <Route path="/data-deletion" element={<DataDeletion />} />
-    <Route path="/access" element={<Protected user={user}>{identity && <AccessConsole user={identity} signOutPath="/logout" />}</Protected>} />
-    <Route path="/admin" element={<Protected user={user}>{identity && <AdminPortal user={identity} signOutPath="/logout" />}</Protected>} />
-    <Route path="/security" element={<Protected user={user}>{identity && <SecurityConsole user={identity} signOutPath="/logout" />}</Protected>} />
+    <Route path="/access" element={<Protected user={user}>{identity && <AdminMfaGate userId={identity.id}><AccessConsole user={identity} signOutPath="/logout" /></AdminMfaGate>}</Protected>} />
+    <Route path="/admin" element={<Protected user={user}>{identity && <AdminMfaGate userId={identity.id}><AdminPortal user={identity} signOutPath="/logout" /></AdminMfaGate>}</Protected>} />
+    <Route path="/security" element={<Protected user={user}>{identity && <AdminMfaGate userId={identity.id}><SecurityConsole user={identity} signOutPath="/logout" /></AdminMfaGate>}</Protected>} />
     <Route path="/finance" element={<Protected user={user}>{identity && <FinanceConsole user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/assistant" element={<Protected user={user}>{identity && <TenantAssistant user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/furniture" element={<Protected user={user}>{identity && <FurnitureWorkStudio user={identity} signOutPath="/logout" />}</Protected>} />
