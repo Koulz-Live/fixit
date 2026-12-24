@@ -32,7 +32,7 @@ const ladder=[
   {level:1,name:"Tier 2 support",who:"Support leads contain the problem and contact affected users."},
   {level:2,name:"Security lead",who:"Tier 3 admins and the security owner run the response."},
   {level:3,name:"Executive and Information Officer",who:"Decide on notifications, customers and partners."}]
-const categories:[string,string][]=[["unauthorised_access","Unauthorised access"],["account_takeover","Account takeover"],["data_exposure","Data exposure"],["malware","Malware"],["phishing","Phishing"],["denial_of_service","Denial of service"],["payment_fraud","Payment fraud"],["prompt_injection","AI prompt injection (OWASP LLM01)"],["ai_misuse","Other AI misuse"],["availability","Outage or availability"],["policy_violation","Policy breach"],["supplier","Supplier incident"],["other","Other"]]
+const categories:[string,string][]=[["unauthorised_access","Unauthorised access"],["account_takeover","Account takeover"],["data_exposure","Data exposure"],["malware","Malware"],["phishing","Phishing"],["denial_of_service","Denial of service"],["payment_fraud","Payment fraud"],["prompt_injection","Prompt injection (OWASP LLM01)"],["ai_misuse","Other language model misuse"],["availability","Outage or availability"],["policy_violation","Policy breach"],["supplier","Supplier incident"],["other","Other"]]
 const functions:[string,string][]=[["govern","Govern"],["identify","Identify"],["protect","Protect"],["detect","Detect"],["respond","Respond"],["recover","Recover"]]
 const categoryLabel=(id:string)=>categories.find(c=>c[0]===id)?.[1]??id
 const statusLabel=(id:string)=>lifecycle.find(s=>s.id===id)?.label??id

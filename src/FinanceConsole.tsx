@@ -13,7 +13,7 @@ export default function FinanceConsole({user,signOutPath}:{user:{name:string;ema
  const[data,setData]=useState<FinanceData|null>(null);const[start,setStart]=useState(yearStart);const[end,setEnd]=useState(today);const[section,setSection]=useState<"overview"|"ledger"|"record">("overview");const[message,setMessage]=useState("");const[busy,setBusy]=useState(false);const[commentary,setCommentary]=useState<Commentary|null>(null);
  const load=useCallback(async()=>{try{const{data}=await api.get("/finance",{params:{start,end}});setData(data);setMessage("")}catch(cause){setMessage(axios.isAxiosError(cause)?cause.response?.data?.error??cause.message:"Finance unavailable")}},[start,end]);useEffect(()=>{load()},[load]);
  async function post(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setBusy(true);setMessage("");try{const values=Object.fromEntries(new FormData(event.currentTarget));await api.post("/finance",values);setMessage("Balanced journal posted successfully.");event.currentTarget.reset();await load();setSection("overview")}catch(cause){setMessage(axios.isAxiosError(cause)?cause.response?.data?.error??cause.message:"Posting failed")}setBusy(false)}
- async function explain(){setBusy(true);setMessage("");try{const{data}=await api.post("/finance-ai",{start,end});setCommentary(data.commentary)}catch(cause){setMessage(axios.isAxiosError(cause)?cause.response?.data?.error??cause.message:"AI commentary unavailable")}setBusy(false)}
+ async function explain(){setBusy(true);setMessage("");try{const{data}=await api.post("/finance-ai",{start,end});setCommentary(data.commentary)}catch(cause){setMessage(axios.isAxiosError(cause)?cause.response?.data?.error??cause.message:"The commentary could not be generated")}setBusy(false)}
  async function download(format:"pdf"|"csv"){setBusy(true);setMessage("");try{const response=await api.get("/finance-export",{params:{start,end,format},responseType:"blob"});const url=URL.createObjectURL(response.data);const link=document.createElement("a");link.href=url;link.download=`fixit-management-accounts-${start}-${end}.${format}`;link.click();URL.revokeObjectURL(url);setMessage(`${format.toUpperCase()} financial statement exported.`)}catch(cause){setMessage(axios.isAxiosError(cause)?cause.response?.data?.error??cause.message:"Export failed")}setBusy(false)}
  const s=data?.summary
  const monthly=data?.monthly??[]
@@ -61,7 +61,7 @@ export default function FinanceConsole({user,signOutPath}:{user:{name:string;ema
      <div className="row result"><span>Net profit / (loss)</span><strong>{money(s?.profitMinor)}</strong></div>
      <p className="ops-muted">{data?.disclaimer}</p>
     </Card>
-    <Card eyebrow="AI management commentary" title={commentary?commentary.headline:"Understand the numbers"} className="ops-ai">
+    <Card eyebrow="Model-generated commentary" title={commentary?commentary.headline:"Understand the numbers"} className="ops-ai">
      {commentary?<><p>{commentary.summary}</p><h3>Recommended actions</h3><ol>{commentary.actions.map(item=><li key={item}>{item}</li>)}</ol><p className="ops-muted">{commentary.accountantReview}</p></>
       :<><p>Get plain-language commentary from these ledger totals only. The assistant cannot post journals, change tax status or claim assurance.</p><button className="ops-btn" disabled={busy||!data} onClick={explain}>{busy?"Analysing…":"Generate commentary"}</button></>}
     </Card>

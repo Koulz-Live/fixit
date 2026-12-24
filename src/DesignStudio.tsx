@@ -6,7 +6,7 @@ import { photos } from "./lib/photos";
 import AppSidebar from "./AppSidebar";
 
 // Kitchens (install precut units, repairs) and made-to-measure suits on one request engine:
-// request -> indicative price band -> AI mockup -> maker quotes -> accept -> job milestones.
+// request -> indicative price band -> generated mockup -> maker quotes -> accept -> job milestones.
 
 type Category = "kitchen" | "suit";
 type View = "buyer" | "maker";
@@ -24,8 +24,8 @@ type Workspace = { category: Category; maker: { tenantId: string | null; trading
 
 const BUCKET = "design-media";
 const copy = {
-  kitchen: { name: "Kitchens", maker: "Installer", makers: "installers", job: "installation" },
-  suit: { name: "Suits", maker: "Tailor", makers: "tailors", job: "tailoring" },
+  kitchen: { name: "Kitchens", maker: "Installer", aMaker: "an installer", makers: "installers", job: "installation" },
+  suit: { name: "Suits", maker: "Tailor", aMaker: "a tailor", makers: "tailors", job: "tailoring" },
 } as const;
 const startingPoints = [
   { code: "new_install", label: "New kitchen", detail: "I still need to buy precut units and want them fitted" },
@@ -49,7 +49,7 @@ const errorText: Record<string, string> = {
   MOCKUP_LIMIT_PLATFORM: "Fixit has reached today's mockup limit. Try again tomorrow.",
   MOCKUP_LIMIT_MONTHLY: "Fixit has reached this month's mockup budget.",
   MOCKUP_NOT_FOR_REPAIRS: "Mockups are for new kitchens and bought units, not repairs.",
-  OPENAI_NOT_CONFIGURED: "The AI service is not set up on this deployment.",
+  OPENAI_NOT_CONFIGURED: "Generated work cards and mockups are not set up on this deployment.",
   INVALID_SELECTION: "One of the choices is no longer available. Pick again.",
   FORBIDDEN: "You don't have access to that.",
   "Failed to fetch": "Fixit couldn't reach the server. Check your connection and try again.",
@@ -152,7 +152,7 @@ export default function DesignStudio({ user, signOutPath, category }: { user: { 
     </div>
     {message && <div className="ds-message" role="status">{message}<button aria-label="Dismiss" onClick={() => setMessage("")}>×</button></div>}
     {!data ? <div className="ds-empty" aria-busy="true">Loading…</div>
-      : view === "maker" && !isMaker ? <MakerProfile category={category} workspace={data} busy={busy} onSave={(values) => run(async () => { const { error } = await supabase.rpc("set_design_maker_profile", values); if (error) throw error; }, `You're set up as a ${words.maker.toLowerCase()}. Open requests show below.`)} />
+      : view === "maker" && !isMaker ? <MakerProfile category={category} workspace={data} busy={busy} onSave={(values) => run(async () => { const { error } = await supabase.rpc("set_design_maker_profile", values); if (error) throw error; }, `You're set up as ${words.aMaker}. Open requests show below.`)} />
       : composing ? <NewRequest category={category} catalogue={data.catalogue} busy={busy} initialStart={startWith} onCancel={() => setComposing(false)} onCreate={async (input) => {
           const id = await run(async () => {
             const photoPaths: string[] = [];
@@ -160,10 +160,10 @@ export default function DesignStudio({ user, signOutPath, category }: { user: { 
             const { data: created, error } = await supabase.rpc("create_design_request", { ...input.fields, p_photo_paths: photoPaths });
             if (error) throw error;
             return (created as { id: string }).id;
-          }, category === "kitchen" ? "Request sent. Fixit's AI is reading your photos for the installer." : `Request sent to ${words.makers}.`);
+          }, category === "kitchen" ? "Request sent. A work card for the installer is being generated from your photos." : `Request sent to ${words.makers}.`);
           if (id) {
             setComposing(false); setSelected(id);
-            if (category === "kitchen" && input.photos.length) api.post("/design-ai", { action: "work_card", requestId: id }, { timeout: 120_000 }).then(load).catch(() => setMessage("Your request was sent, but the AI work card could not be made. Installers can still quote."));
+            if (category === "kitchen" && input.photos.length) api.post("/design-ai", { action: "work_card", requestId: id }, { timeout: 120_000 }).then(load).catch(() => setMessage("Your request was sent, but the work card could not be generated. Installers can still quote."));
           }
         }} />
       : current ? <RequestDetail request={current} view={view} category={category} catalogue={data.catalogue} busy={busy} onBack={() => setSelected("")} run={run} />
@@ -298,7 +298,7 @@ function NewRequest({ category, catalogue, busy, initialStart, onCancel, onCreat
       <label>Area<input value={area} onChange={(event) => setArea(event.target.value)} placeholder="e.g. Soweto, Gauteng" /></label>
       <label>Anything else<textarea rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder={category === "kitchen" ? "e.g. sink must stay where it is, units are Modukitchen" : "e.g. for a wedding in March, slim fit"} /></label>
     </fieldset>
-    <label className="ds-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>{category === "kitchen" ? "My photos and details are shared only with Fixit and the installers who quote on this request, and are used to make the AI work card and mockup. I won't photograph people, ID documents or alarm panels." : "My measurements and details are shared only with Fixit and the tailors who quote on this request."}</span></label>
+    <label className="ds-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>{category === "kitchen" ? "My photos and details are shared only with Fixit and the installers who quote on this request, and are processed by OpenAI models to generate the work card and mockup. I won't photograph people, ID documents or alarm panels." : "My measurements and details are shared only with Fixit and the tailors who quote on this request."}</span></label>
     {note && <p className="ds-warn">{note}</p>}
     <button className="ds-primary" disabled={busy || !valid} onClick={submit}>{busy ? "Sending…" : "Send request"} →</button>
   </section>;
@@ -348,15 +348,15 @@ function RequestDetail({ request, view, category, catalogue, busy, onBack, run }
           {request.description && <p>{request.description}</p>}
         </section>
         {(request.mockups.length > 0 || canMock) && <section className="ds-mockups">
-          <span>AI MOCKUP · ILLUSTRATION ONLY</span>
-          {request.mockups.map((mockup) => urls[mockup.path] ? <figure key={mockup.id}><img src={urls[mockup.path]} alt={category === "kitchen" ? "AI mockup of the fitted kitchen" : "AI picture of the chosen suit"} /><figcaption>{category === "kitchen" ? "Made by AI from your photo and choices. Final units, layout and sizes come from the installer." : "Made by AI from your style and fabric choices. Not a picture of you."}</figcaption></figure> : <div key={mockup.id} className="ds-ph ds-ph-wide" />)}
+          <span>MODEL-GENERATED MOCKUP · ILLUSTRATION ONLY</span>
+          {request.mockups.map((mockup) => urls[mockup.path] ? <figure key={mockup.id}><img src={urls[mockup.path]} alt={category === "kitchen" ? "Model-generated mockup of the fitted kitchen" : "Model-generated picture of the chosen suit"} /><figcaption>{category === "kitchen" ? "Generated by an OpenAI image model from your photo and choices. Final units, layout and sizes come from the installer." : "Generated by an OpenAI image model from your style and fabric choices. Not a picture of you."}</figcaption></figure> : <div key={mockup.id} className="ds-ph ds-ph-wide" />)}
           {canMock && <button className="ds-secondary" disabled={busy || making} onClick={makeMockup}>{making ? "Making your mockup (up to a minute)…" : request.mockups.length ? "Make another version" : category === "kitchen" ? "See it in my kitchen" : "See this suit"}</button>}
         </section>}
       </div>
       <div>
         {request.priceBand && <PriceBandCard band={request.priceBand} />}
         {request.workCard && <WorkCard card={request.workCard} />}
-        {request.category === "kitchen" && !request.workCard && request.photoPaths.length > 0 && request.status === "open" && <p className="ds-hint">The AI work card for installers appears here once Fixit has read the photos.</p>}
+        {request.category === "kitchen" && !request.workCard && request.photoPaths.length > 0 && request.status === "open" && <p className="ds-hint">The work card for installers appears here once it has been generated from the photos.</p>}
       </div>
     </div>
 
@@ -382,12 +382,12 @@ function RequestDetail({ request, view, category, catalogue, busy, onBack, run }
 function WorkCard({ card }: { card: any }) {
   const list = (title: string, items?: string[]) => items?.length ? <><h4>{title}</h4><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></> : null;
   return <section className="ds-workcard">
-    <span>AI WORK CARD · INSTALLER CHECKS ON SITE</span>
+    <span>MODEL-GENERATED WORK CARD · INSTALLER CHECKS ON SITE</span>
     <h3>{card.title}</h3><p>{card.scope}</p>
     {card.unitsToFit?.length > 0 && <><h4>Units to fit</h4><ul>{card.unitsToFit.map((item: any, index: number) => <li key={index}>{item.quantity ? `${item.quantity} × ` : ""}{item.item}{item.note ? ` (${item.note})` : ""}</li>)}</ul></>}
     {card.fixingsAndConsumables?.length > 0 && <><h4>Fixings and consumables</h4><ul>{card.fixingsAndConsumables.map((item: any, index: number) => <li key={index}>{item.quantity ? `${item.quantity} ` : ""}{item.item}{item.note ? ` (${item.note})` : ""}</li>)}</ul></>}
     {list("Touch-ups", card.touchUps)}{list("Check on site", card.installerSiteChecks)}{list("Questions for the buyer", card.questionsForBuyer)}
-    <small>Drafted by AI from the photos. Confidence {Math.round(Number(card.confidence ?? 0) * 100)}%.</small>
+    <small>Drafted by an OpenAI language model from the photos. Model-reported confidence {Math.round(Number(card.confidence ?? 0) * 100)}%, not a measured accuracy.</small>
   </section>;
 }
 
@@ -417,6 +417,7 @@ function QuoteForm({ request, category, myQuote, busy, run }: { request: DesignR
   return <section className="ds-quoteform">
     <span>{myQuote ? `YOUR QUOTE ${myQuote.quoteNumber} · ${label(myQuote.status).toUpperCase()}` : "YOUR QUOTE"}</span>
     {closed ? <p className="ds-hint">{myQuote?.status === "declined" ? "The buyer chose another quote." : "This request is closed."}</p> : <>
+      <p className="ds-hint">For each line, give the quantity, then the price each in rand.</p>
       <div className="ds-lines">{lines.map((line, index) => <div key={index} className="ds-line">
         <input aria-label="Description" value={line.description} onChange={(event) => patch(index, "description", event.target.value)} placeholder="Work or item" />
         <input aria-label="Quantity" inputMode="decimal" value={line.quantity} onChange={(event) => patch(index, "quantity", event.target.value)} />
@@ -478,7 +479,7 @@ function MakerProfile({ category, workspace, busy, onSave }: { category: Categor
   const [city, setCity] = useState("");
   const toggle = (value: Category) => setCategories(categories.includes(value) ? categories.filter((item) => item !== value) : [...categories, value]);
   return <section className="ds-form">
-    <h1>Quote as a {words.maker.toLowerCase()}</h1>
+    <h1>Quote as {words.aMaker}</h1>
     <p className="ds-hint">Set up your business once. Buyers see your trading name and area on each quote.</p>
     <label>Trading name<input value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Thabo's Kitchen Fitting" /></label>
     <fieldset><legend>What you quote for</legend>
