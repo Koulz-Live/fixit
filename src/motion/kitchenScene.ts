@@ -85,7 +85,7 @@ export function drawKitchen(ctx: Ctx, w: number, h: number, s: Scene, layer?: Ct
   if (w < 2 || h < 2) return;
   const { cam } = s;
   // Fit the framed height, and on narrow screens the framed width too.
-  const frame = Math.max(cam.frame, (cam.frame * 1.32 * h) / w);
+  const frame = Math.max(cam.frame, (cam.frame * 1.42 * h) / w);
   const dist = frame / 2 / Math.tan(cam.fov / 2), px = h / 2 / Math.tan(cam.fov / 2);
   const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), sp = Math.sin(cam.pitch), cp = Math.cos(cam.pitch);
   const eye: P3 = [cam.x + sy * cp * dist, cam.y + sp * dist, cam.z + cy * cp * dist];
@@ -386,8 +386,8 @@ export function drawKitchen(ctx: Ctx, w: number, h: number, s: Scene, layer?: Ct
       for (let x = 0; x <= end + 0.001; x += U) { seg([x - 0.05, 0, zz + 0.05], [x + 0.05, 0, zz - 0.05], INK, a, 1.3); }
       if (m > 0.98) { seg([W - 0.05, 0, zz + 0.05], [W + 0.05, 0, zz - 0.05], INK, a, 1.3); seg([W, 0, D + 0.08], [W, 0, zz + 0.1], INK, a * 0.6, 0.9); }
       if (s.showWindow) { seg([xx, 0, 0], [xx, 0, D], TAN, a, 1.4, m); seg([xx - 0.05, 0, -0.05], [xx + 0.05, 0, 0.05], INK, a, 1.3); if (m > 0.98) seg([xx - 0.05, 0, D - 0.05], [xx + 0.05, 0, D + 0.05], INK, a, 1.3); }
-      const label = (p: P3, text: string) => { const q = at(p), size = clamp(h * 0.024, 11, 17); ctx.font = `600 ${size}px Inter, "Segoe UI", Roboto, Arial, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; const tw = ctx.measureText(text).width; ctx.fillStyle = css(rgb("#f7f3ec"), a); ctx.fillRect(q.x - tw / 2 - 6, q.y - size * 0.7, tw + 12, size * 1.4); ctx.fillStyle = css(INK, a); ctx.fillText(text, q.x, q.y); };
-      label([W / 2, 0, zz], `${(end).toFixed(2)} m`); if (s.showWindow && m > 0.6) label([xx, 0, D / 2], `${(D * m).toFixed(2)} m`);
+      const label = (p: P3, text: string) => { const q = at(p), size = clamp(h * 0.024, 11, 17); ctx.font = `600 ${size}px Inter, "Segoe UI", Roboto, Arial, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round"; ctx.lineWidth = size * 0.62; ctx.strokeStyle = css(rgb("#f9f5ee"), a); ctx.strokeText(text, q.x, q.y); ctx.fillStyle = css(INK, a); ctx.fillText(text, q.x, q.y); };
+      if (m > 0.2) label([Math.max(end / 2, Math.min(W / 2, end - 0.62)), 0, zz], `${(end).toFixed(2)} m`); if (s.showWindow && m > 0.6) label([xx, 0, D / 2], `${(D * m).toFixed(2)} m`);
       // The tape itself, running along the wall it measures
       if (m < 0.999) { const p = at([end, 0, zz]); const r = clamp(h * 0.02, 8, 15); ctx.fillStyle = css(OLIVE); ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = css(rgb("#f7f3ec")); ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2); ctx.fill(); }
     }

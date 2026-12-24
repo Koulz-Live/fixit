@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import "../app/globals.css"; import "./furniture.css"; import "./furniture-work.css"; import "./design.css"; import "./theme.css"; import "./refresh.css"; import "./ops.css"; import "./demo.css"; import "./motion/motion.css";
 import Home from "../app/page"; import MarketplaceApp from "../app/marketplace/MarketplaceApp"; import FurnitureWorkStudio from "./FurnitureWorkStudio"; import DesignStudio from "./DesignStudio"; import DemoBar from "./DemoBar";
+window.requestAnimationFrame = ((f: FrameRequestCallback) => window.setTimeout(() => f(performance.now()), 16)) as any; window.cancelAnimationFrame = (n) => clearTimeout(n); // the check runs in a window that may be covered
 const query = new URLSearchParams((window as any).__check ?? location.search), page = query.get("p") ?? "home";
 const user = { id: "check", name: "Test Admin", email: "Demo mode, sample data" };
 if (page !== "home") sessionStorage.setItem("fixit.demo", "1");

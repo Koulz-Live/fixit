@@ -18,11 +18,11 @@ export default function KitchenCanvas({ frame, still, label, className, redraw }
     const canvas = ref.current, ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const layer = document.createElement("canvas"), layerCtx = layer.getContext("2d") ?? undefined;
-    let width = 0, height = 0, last: Scene | null = null, handle = 0, before = 0, seen = false;
+    let width = 0, height = 0, last: Scene | null = null, handle = 0, before = 0, seen = false, slow = 0, sharp = 2;
     const off = motionOff();
     paint.current = (scene) => { last = scene; if (width && height) drawKitchen(ctx, width, height, scene, layerCtx); };
     const size = () => {
-      const box = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, box.width > 900 ? 1.75 : 2);
+      const box = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, box.width > 900 ? 1.75 : 2, sharp);
       width = box.width; height = box.height;
       for (const target of [canvas, layer]) { target.width = Math.round(width * dpr); target.height = Math.round(height * dpr); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); layerCtx?.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -31,7 +31,11 @@ export default function KitchenCanvas({ frame, still, label, className, redraw }
     const loop = (now: number) => {
       handle = 0;
       if (!seen) return;
-      const scene = latest.current.frame(now / 1000, before ? Math.min(0.05, (now - before) / 1000) : 0.016);
+      const gap = before ? now - before : 16;
+      // On a device that can't keep up, draw fewer pixels rather than fewer frames.
+      slow = gap > 34 && gap < 250 ? slow + 1 : Math.max(0, slow - 0.5);
+      if (slow > 24 && sharp > 1) { sharp = 1; slow = 0; size(); }
+      const scene = latest.current.frame(now / 1000, Math.min(0.2, gap / 1000));
       before = now;
       if (scene) paint.current(scene);
       handle = requestAnimationFrame(loop);

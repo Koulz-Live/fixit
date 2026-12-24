@@ -56,7 +56,7 @@ export default function Home() {
     <section className="fx-band mo-joint" id="makers" aria-labelledby="fx-makers" data-reveal>
       <div className="fx-band-media"><Img photo={photos.carpenter} /></div>
       <div className="fx-band-copy">
-        <svg className="mo-tails" viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true"><path d="M41 0H22V20L0 8V92L22 80V120L0 108V192L22 180V220L0 208V292L22 280V320L0 308V392L22 380V400H41Z" /></svg>
+        <svg className="mo-tails" viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true"><path d="M41 0H22V22L0 14V66L22 58V102L0 94V146L22 138V182L0 174V226L22 218V262L0 254V306L22 298V342L0 334V386L22 378V400H41Z" /></svg>
         <span className="fx-eyebrow">For installers and tailors</span>
         <h2 id="fx-makers">Quote on clear briefs. Build your track record.</h2>
         <p>Every request arrives with photos, sizes and a model-drafted work card, so you can price it properly. Each finished job adds to a record your clients and lenders can trust.</p>
