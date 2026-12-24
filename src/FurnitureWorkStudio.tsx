@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { api } from "./lib/api";
 import AppSidebar from "./AppSidebar";
+import { WorkArt } from "./motion/LineArt";
 
 type Mode = "client" | "artisan";
 type WorkType = "repair" | "assembly" | "installation" | "repair_and_installation";
@@ -124,7 +125,7 @@ export default function FurnitureWorkStudio({ user, signOutPath }: { user: { nam
   }
 
   const milestones = data.milestones?.filter((milestone: any) => milestone.job_id === project?.job_id) ?? [];
-  return <main className="fur-shell">
+  return <main className="fur-shell mo-page">
     <AppSidebar user={user} signOutPath={signOutPath} title="I'm here as"><div className="fx-side-switch"><button className={mode === "client" ? "active" : ""} onClick={() => setMode("client")}>Client</button><button className={mode === "artisan" ? "active" : ""} onClick={() => setMode("artisan")}>Artisan</button></div></AppSidebar>
     <section className="fur-main">
       <header><div><span>ALL FURNITURE TYPES · HUMAN-APPROVED WORK</span><h1>{mode === "client" ? "Furniture work studio" : "Artisan production desk"}</h1></div><div className="fur-status"><i /> Model-generated drafts · People approve</div></header>
@@ -140,6 +141,7 @@ export default function FurnitureWorkStudio({ user, signOutPath }: { user: { nam
         <div className="fur-brief">
           <span>02 · CHOOSE THE WORK</span>
           <div className="fur-work-types">{(Object.keys(workTypeLabels) as WorkType[]).map((type) => <button type="button" className={workType === type ? "active" : ""} onClick={() => setWorkType(type)} key={type}>{workTypeLabels[type]}</button>)}</div>
+          <WorkArt type={workType} />
           <h2>From photos to a structured work card.</h2>
           <textarea value={description} onChange={(event) => setDescription(event.target.value)} rows={7} placeholder="Describe what was purchased or damaged, the room or installation area, what must be assembled or fitted, known measurements, missing parts and the outcome you want…" />
           <button disabled={busy || !photos.length || description.trim().length < 10} onClick={analyze}>{busy ? "Preparing the work card…" : "Generate work card & draft BOM →"}</button>
@@ -160,7 +162,7 @@ function Workspace({ mode, project, result, items, patchItem, setItems, mileston
   const workType = String(project.work_type ?? result?.workType ?? "repair").replaceAll("_", " ");
   return <>
     <section className="fur-overview">
-      <div><span>{workType.toUpperCase()} WORK CARD</span><h2>{project.title}</h2><p>{project.scope}</p><div className="fur-tags"><b>{project.furniture_type}</b><b>{project.installation_area ?? "other area"}</b><b>{stage.replaceAll("_", " ")}</b><b>{project.photo_count ?? result?.photoCount ?? 1} photo view(s)</b></div></div>
+      <div><span>{workType.toUpperCase()} WORK CARD</span><h2>{project.title}</h2><p>{project.scope}</p><div className="fur-tags"><b>{project.furniture_type}</b><b>{project.installation_area ?? "other area"}</b><b>{stage.replaceAll("_", " ")}</b><b>{project.photo_count ?? result?.photoCount ?? 1} photo view(s)</b></div><WorkArt type={String(project.work_type ?? result?.workType ?? "repair")} /></div>
       <aside><span>WORKFLOW</span>{["Model draft", "Artisan site check + BOM", "Client approval", "Work + evidence", "Invoice + ledger"].map((label, index) => <div className={index < (["brief_draft", "artisan_review"].includes(stage) ? 1 : stage === "quoted" ? 2 : stage === "accepted" ? 3 : stage === "in_production" ? 4 : 5) ? "done" : ""} key={label}><i>{index + 1}</i><b>{label}</b></div>)}</aside>
     </section>
     {site && <section className="fur-site-check"><div><span>SITE VERIFICATION</span><h3>{site.siteSurveyRequired ? "Physical survey required before final pricing" : "Artisan verification still required"}</h3><p>Supplied parts: {String(site.partsCompleteness ?? "unknown").replaceAll("_", " ")} · Units: {String(site.unitSupplyStatus ?? "unknown").replaceAll("_", " ")}</p></div><ul>{(site.artisanVerificationChecklist ?? []).slice(0, 6).map((item: string) => <li key={item}>{item}</li>)}</ul></section>}

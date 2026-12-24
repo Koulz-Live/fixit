@@ -5,6 +5,10 @@ import { supabase } from "./lib/supabase";
 import { photos } from "./lib/photos";
 import AppSidebar from "./AppSidebar";
 import { isDemo } from "./lib/demo";
+import KitchenHero from "./motion/KitchenHero";
+import KitchenPreview from "./motion/KitchenPreview";
+import { StartArt } from "./motion/LineArt";
+import { savedFinish } from "./motion/finish";
 
 // Kitchens (install precut units, repairs) and made-to-measure suits on one request engine:
 // request -> indicative price band -> generated mockup -> maker quotes -> accept -> job milestones.
@@ -138,7 +142,7 @@ export default function DesignStudio({ user, signOutPath, category }: { user: { 
   const current = list.find((request) => request.id === selected);
   const words = copy[category];
 
-  return <main className="ds-shell fx-app">
+  return <main className="ds-shell fx-app mo-page">
     <AppSidebar user={user} signOutPath={signOutPath} title="I'm here as">
       <div className="fx-side-switch" role="tablist" aria-label="Who you are here">
         <button role="tab" aria-selected={view === "buyer"} className={view === "buyer" ? "active" : ""} onClick={() => setView("buyer")}>Buyer</button>
@@ -190,14 +194,15 @@ function RequestList({ category, view, requests, maker, onOpen, onNew }: { categ
   const words = copy[category];
   return <section className="ds-list">
     {view === "buyer" ? <>
-      <div className="ds-hero ds-hero-photo" style={{ ["--fx-hero" as string]: `url("${(category === "kitchen" ? photos.kitchenUnits : photos.suit).src}")` }}>
+      <div className={`ds-hero ${category === "kitchen" ? "ds-hero-drawn" : "ds-hero-photo"}`} style={category === "kitchen" ? undefined : { ["--fx-hero" as string]: `url("${photos.suit.src}")` }}>
+        {category === "kitchen" && <KitchenHero />}
         <span className="ds-eyebrow">{category === "kitchen" ? "Precut units · Installation · Repairs" : "Made to measure"}</span>
         <h1>{category === "kitchen" ? <>Your kitchen,<br />fitted properly.</> : <>A suit made<br />for you.</>}</h1>
         <p>{category === "kitchen" ? "Send photos and rough sizes. See a mockup and a rough price, then compare quotes from local installers." : "Pick a style and fabric, add your measurements, and compare quotes from local tailors."}</p>
         {category === "suit" && <button className="ds-primary" onClick={() => onNew()}>Start a suit request <span aria-hidden="true">→</span></button>}
       </div>
       {category === "kitchen" ? <div className="ds-section"><h2>Where are you starting?</h2><p className="ds-sub">Pick one to begin your request.</p>
-        <div className="ds-tiles">{startTiles.map((tile) => <button key={tile.code} className="ds-tile" onClick={() => onNew(tile.code)}><div className="ds-tile-art"><TileArt art={tile.art} /></div><b>{tile.title}</b><small>{tile.line}</small><em>Start <span aria-hidden="true">→</span></em></button>)}</div>
+        <div className="ds-tiles">{startTiles.map((tile) => <button key={tile.code} className="ds-tile" onClick={() => onNew(tile.code)}><div className="ds-tile-art"><StartArt art={tile.art} /></div><b>{tile.title}</b><small>{tile.line}</small><em>Start <span aria-hidden="true">→</span></em></button>)}</div>
       </div> : <div className="ds-section"><ol className="ds-steps"><li><b>Style and fabric</b><small>Six styles, six fabrics</small></li><li><b>Your measurements</b><small>Guided, in centimetres</small></li><li><b>Compare tailors</b><small>Price, fittings, timeline</small></li><li><b>Fittings tracked</b><small>From first fitting to collection</small></li></ol></div>}
       <div className="ds-section"><h2>My requests</h2></div>
     </> : <div className="ds-hero ds-hero-maker"><span className="ds-eyebrow">{words.maker} desk{maker.tradingName ? ` · ${maker.tradingName}` : ""}{maker.area ? ` · ${maker.area}` : ""}</span><h1>Requests to quote</h1><p>Open {category === "kitchen" ? "kitchen" : "suit"} requests, your quotes and your jobs.</p></div>}
@@ -228,7 +233,12 @@ function NewRequest({ category, catalogue, busy, initialStart, onCancel, onCreat
   const of = (type: string) => catalogue.filter((item) => item.item_type === type);
   const [start, setStart] = useState(initialStart ?? "new_install");
   const [photos, setPhotos] = useState<string[]>([]);
-  const [selections, setSelections] = useState<Record<string, string>>((): Record<string, string> => category === "kitchen" ? { tier: "budget", door: "white", worktop: "laminate_oak", handle: "bar_steel" } : { style: "two_piece", fabric: "navy_wool" });
+  const [selections, setSelections] = useState<Record<string, string>>((): Record<string, string> => {
+    if (category === "suit") return { style: "two_piece", fabric: "navy_wool" };
+    // Start with the finish tried out on the home page, if the catalogue still has it.
+    const saved = savedFinish(), known = (type: string, code: string | undefined, fallback: string) => code && of(type).some((item) => item.code === code) ? code : fallback;
+    return { tier: "budget", door: known("door", saved.door, "white"), worktop: known("worktop", saved.top, "laminate_oak"), handle: known("handle", saved.handle, "bar_steel") };
+  });
   const [length, setLength] = useState("3");
   const [units, setUnits] = useState("");
   const [area, setArea] = useState("");
@@ -237,6 +247,7 @@ function NewRequest({ category, catalogue, busy, initialStart, onCancel, onCreat
   const [measurements, setMeasurements] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(false);
   const [note, setNote] = useState("");
+  useEffect(() => { window.scrollTo(0, 0); }, []); // the form opens at its first question, not half way down
   const pick = (type: string) => (code: string) => setSelections((current) => ({ ...current, [type]: code }));
 
   async function choose(files?: FileList | null) {
@@ -264,7 +275,11 @@ function NewRequest({ category, catalogue, busy, initialStart, onCancel, onCreat
     } });
   }
 
-  return <section className="ds-form">
+  const nameOf = (type: string, code?: string) => of(type).find((item) => item.code === code)?.name;
+  const finish = useMemo(() => ({ door: selections.door ?? "white", top: selections.worktop ?? "laminate_oak", handle: selections.handle ?? "bar_steel" }), [selections.door, selections.worktop, selections.handle]);
+  const drawn = category === "kitchen" && start !== "repair";
+
+  return <section className={`ds-form${drawn ? " ds-form-drawn" : ""}`}>
     <button className="ds-back" onClick={onCancel}>← Back</button>
     <h1>{category === "kitchen" ? "New kitchen request" : "New suit request"}</h1>
     {category === "kitchen" ? <>
@@ -280,6 +295,7 @@ function NewRequest({ category, catalogue, busy, initialStart, onCancel, onCreat
         <div className="ds-row"><label>Wall length (metres)<input inputMode="decimal" value={length} onChange={(event) => setLength(event.target.value)} placeholder="e.g. 3" /></label><label>Number of units (if known)<input inputMode="numeric" value={units} onChange={(event) => setUnits(event.target.value)} placeholder="e.g. 8" /></label></div>
         {Number(length) > 12 && <p className="ds-sub" role="status">{length} m is long for one wall. Check it's in metres.</p>}
       </fieldset>
+      {drawn && <KitchenPreview length={Number(length)} finish={finish} names={{ door: nameOf("door", selections.door), top: nameOf("worktop", selections.worktop), handle: nameOf("handle", selections.handle) }} />}
       {start !== "repair" && <fieldset><legend>4 · Look and finish</legend>
         {start === "new_install" && <><h3>Unit range</h3><Chips items={of("tier")} value={selections.tier} onChange={pick("tier")} /></>}
         <h3>Doors</h3><Chips items={of("door")} value={selections.door} onChange={pick("door")} />

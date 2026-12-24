@@ -1,4 +1,8 @@
+import { useRef } from "react";
 import { photoCredits, photos } from "../src/lib/photos";
+import KitchenDay from "../src/motion/KitchenDay";
+import KitchenStory from "../src/motion/KitchenStory";
+import { useReveal } from "../src/motion/useReveal";
 
 const projects = [
   { href: "/kitchen", title: "Kitchens", line: "New units fitted, flat-packs assembled, repairs and touch-ups.", photo: photos.kitchenUnits },
@@ -6,19 +10,14 @@ const projects = [
   { href: "/furniture", title: "Furniture repairs", line: "Upholstery, wood, built-ins and restoration.", photo: photos.sofa },
 ];
 
-const steps = [
-  { title: "Send photos and sizes", line: "A few photos and rough measurements are enough to start." },
-  { title: "See a mockup and a rough price", line: "An image-generation model shows the finish in your room, with a price range." },
-  { title: "Compare local quotes", line: "Installers and tailors quote on the same clear brief." },
-  { title: "Accept and track the job", line: "Every step, photo and quote stays in one place." },
-];
-
 function Img({ photo, className, eager }: { photo: (typeof photos)[keyof typeof photos]; className?: string; eager?: boolean }) {
   return <img className={className} src={photo.src} alt={photo.alt} loading={eager ? "eager" : "lazy"} decoding="async" />;
 }
 
 export default function Home() {
-  return <main className="fx-home" id="top">
+  const page = useRef<HTMLElement>(null);
+  useReveal(page);
+  return <main className="fx-home" id="top" ref={page}>
     <div className="fx-utility"><span>Kitchen installation, suits and furniture repairs across South Africa</span><a href="/login">Sign in</a></div>
     <header className="fx-header">
       <div className="fx-header-row">
@@ -32,29 +31,32 @@ export default function Home() {
     <section className="fx-hero">
       <div className="fx-hero-copy">
         <span className="fx-eyebrow">Kitchens · Installation · Repairs</span>
-        <h1>Your kitchen,<br />fitted properly.</h1>
+        <h1><span className="mo-lines"><i>Your kitchen,</i></span> <span className="mo-lines"><i>fitted properly.</i></span></h1>
         <p>Send a few photos of your room. See your new kitchen and a rough price, then choose from local installers who quote on the same clear brief.</p>
         <div className="fx-actions"><a className="fx-btn fx-btn-dark" href="/kitchen">Start a kitchen request <span aria-hidden="true">→</span></a><a className="fx-btn fx-btn-line" href="/suits">Order a suit</a></div>
       </div>
-      <div className="fx-hero-media"><Img photo={photos.kitchenDark} eager /></div>
+      <div className="fx-hero-stage">
+        <span className="hr hr-top" aria-hidden="true" /><span className="hr hr-side" aria-hidden="true" />
+        <div className="fx-hero-media"><Img photo={photos.kitchenDark} eager /><div className="hd" aria-hidden="true"><i><b /></i><i><b /></i></div></div>
+      </div>
     </section>
 
+    <KitchenStory />
+
+    <KitchenDay />
+
     <section className="fx-section" aria-labelledby="fx-projects">
-      <div className="fx-section-head"><h2 id="fx-projects">Start a project</h2><p>Pick what you need. Each one starts with photos and ends with the work done.</p></div>
-      <div className="fx-cards">{projects.map((item) => <a key={item.href} className="fx-card" href={item.href}>
+      <div className="fx-section-head" data-reveal><h2 id="fx-projects">Start a project</h2><p>Pick what you need. Each one starts with photos and ends with the work done.</p></div>
+      <div className="fx-cards">{projects.map((item, i) => <a key={item.href} className="fx-card mo-slide" data-reveal style={{ ["--i" as string]: i }} href={item.href}>
         <div className="fx-card-media"><Img photo={item.photo} /></div>
         <div className="fx-card-body"><b>{item.title}</b><small>{item.line}</small><em>Start <span aria-hidden="true">→</span></em></div>
       </a>)}</div>
     </section>
 
-    <section className="fx-section fx-sand" aria-labelledby="fx-how">
-      <div className="fx-section-head"><h2 id="fx-how">How Fixit works</h2><p>Clear from the first photo to the final fitting.</p></div>
-      <ol className="fx-steps">{steps.map((step, i) => <li key={step.title}><span>{i + 1}</span><b>{step.title}</b><small>{step.line}</small></li>)}</ol>
-    </section>
-
-    <section className="fx-band" id="makers" aria-labelledby="fx-makers">
+    <section className="fx-band mo-joint" id="makers" aria-labelledby="fx-makers" data-reveal>
       <div className="fx-band-media"><Img photo={photos.carpenter} /></div>
       <div className="fx-band-copy">
+        <svg className="mo-tails" viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true"><path d="M41 0H22V22L0 14V66L22 58V102L0 94V146L22 138V182L0 174V226L22 218V262L0 254V306L22 298V342L0 334V386L22 378V400H41Z" /></svg>
         <span className="fx-eyebrow">For installers and tailors</span>
         <h2 id="fx-makers">Quote on clear briefs. Build your track record.</h2>
         <p>Every request arrives with photos, sizes and a model-drafted work card, so you can price it properly. Each finished job adds to a record your clients and lenders can trust.</p>
