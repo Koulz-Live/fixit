@@ -10,5 +10,6 @@ import "./theme.css";
 import "./refresh.css";
 import "./ops.css";
 import "./demo.css";
+import "./motion/motion.css";
 
 createRoot(document.getElementById("root")!).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>);
