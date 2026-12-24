@@ -119,7 +119,8 @@
 .ds-hero-drawn .ds-eyebrow{color:var(--fx-clay)}
 @media(min-width:860px){
   .ds-hero.ds-hero-drawn{min-height:clamp(420px,46vw,560px);padding:48px;justify-content:center}
-  .ds-hero-drawn>*:not(.kh){max-width:min(35%,470px)}
+  .ds-hero-drawn>*:not(.kh){max-width:min(41%,470px)}
+  .ds-hero-drawn>p{max-width:min(35%,400px)}
   .ds-hero-drawn h1{font-size:clamp(32px,3.35vw,54px)}
   .ds-hero-drawn>.kh{position:absolute;inset:0 0 0 38%;margin:0;height:auto}
 }
