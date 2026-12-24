@@ -43,10 +43,10 @@ export function JobPlan() {
 export function WorkArt({ type }: { type: string }) {
   const kind = ["repair", "assembly", "installation", "repair_and_installation"].includes(type) ? type : "repair";
   const words: Record<string, [string, string]> = {
-    repair: ["Repair", "The dropped door comes back to level."],
+    repair: ["Repair", "The broken part is put right and set back level."],
     assembly: ["Assembly", "Loose panels close up into one square unit."],
-    installation: ["Fitted installation", "The unit lifts to its marks and the bubble centres."],
-    repair_and_installation: ["Repair + installation", "First the door is put right, then the unit goes up."],
+    installation: ["Fitted installation", "The piece lifts to its marks and the bubble centres."],
+    repair_and_installation: ["Repair + installation", "First the broken part is put right, then the piece goes up level."],
   };
   const [title, line] = words[kind];
   return <figure className={`wa wa-${kind}`} key={kind}>
