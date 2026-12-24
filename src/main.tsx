@@ -9,5 +9,6 @@ import "./design.css";
 import "./theme.css";
 import "./refresh.css";
 import "./ops.css";
+import "./demo.css";
 
 createRoot(document.getElementById("root")!).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>);

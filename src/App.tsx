@@ -14,7 +14,9 @@ import FinanceConsole from "./FinanceConsole";
 import DesignStudio from "./DesignStudio";
 import AdminMfaGate from "./AdminMfaGate";
 import { DataDeletion, PrivacyPolicy } from "./LegalPages";
-import { supabase } from "./lib/supabase";
+import DemoBar from "./DemoBar";
+import { clearDemo, isDemo } from "./lib/demo";
+import { liveSupabase, supabase } from "./lib/supabase";
 
 function Protected({ user, children }: { user: User | null; children: React.ReactNode }) {
   return user ? children : <Navigate to={`/login?return_to=${encodeURIComponent(location.pathname)}`} replace />;
@@ -22,7 +24,7 @@ function Protected({ user, children }: { user: User | null; children: React.Reac
 
 function Logout() {
   const navigate = useNavigate();
-  useEffect(() => { supabase.auth.signOut().finally(() => navigate("/", { replace: true })); }, [navigate]);
+  useEffect(() => { clearDemo(); supabase.auth.signOut().finally(() => navigate("/", { replace: true })); }, [navigate]);
   return <main className="login-shell" aria-busy="true" />;
 }
 
@@ -34,9 +36,15 @@ export default function App() {
     const { data } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user ?? null));
     return () => data.subscription.unsubscribe();
   }, []);
+  // Demo mode is for signed-in admins. The sample data holds nothing real, but the server still confirms the role on each page load.
+  useEffect(() => {
+    if (!ready || !isDemo()) return;
+    if (!user) { clearDemo(); window.location.reload(); return; }
+    liveSupabase.rpc("current_platform_role").then(({ data, error }) => { if (!error && !data) { clearDemo(); window.location.replace("/admin"); } });
+  }, [ready, user]);
   if (!ready) return <main className="login-shell" aria-busy="true" />;
-  const identity = user ? { id: user.id, name: String(user.user_metadata?.full_name ?? user.email?.split("@")[0] ?? "User"), email: user.email ?? "" } : null;
-  return <Routes>
+  const identity = user ? { id: user.id, name: String(user.user_metadata?.full_name ?? user.email?.split("@")[0] ?? "User"), email: isDemo() ? "Demo mode, sample data" : user.email ?? "" } : null;
+  return <>{isDemo() && <DemoBar />}<Routes>
     <Route path="/" element={<Home />} />
     <Route path="/login" element={user ? <Navigate to="/marketplace" replace /> : <LoginPage />} />
     <Route path="/logout" element={<Logout />} />
@@ -53,5 +61,5 @@ export default function App() {
     <Route path="/suits" element={<Protected user={user}>{identity && <DesignStudio key="suit" category="suit" user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="/marketplace" element={<Protected user={user}>{identity && <MarketplaceApp user={identity} signOutPath="/logout" />}</Protected>} />
     <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes>;
+  </Routes></>;
 }

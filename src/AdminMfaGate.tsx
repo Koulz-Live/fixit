@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { supabase } from "./lib/supabase";
+import { liveSupabase as supabase } from "./lib/supabase";
 
 // Platform admins must finish a second sign-in step (a code from an authenticator app)
 // before the admin pages load. The database enforces the same rule (aal2) on every admin
