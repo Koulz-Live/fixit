@@ -42,7 +42,7 @@ export type DemoData = {
   accessAudit: any[]; incidents: any[]; events: any[]; daily: any[]; csf: any[]; media: Record<string, string>; counter: number;
 };
 
-export const DEMO_VERSION = 2;
+export const DEMO_VERSION = 3;
 
 // Rates. They mirror the catalogue_items rows in the database.
 // Installation is a fixed amount for a whole kitchen, whatever its length (K, 24 December 2026).
@@ -67,6 +67,7 @@ function randomiser(seed: number) {
 type Random = ReturnType<typeof randomiser>;
 const DAY = 86_400_000;
 export const isoDay = (value: Date | string) => { const d = new Date(value); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+export const wholeRand = (minor: number) => Math.round(minor / 100) * 100; // costs are whole rand, so the totals on screen add up exactly
 const tens = (minor: number) => Math.round(minor / 1000) * 1000; // nearest R10
 const r500 = 50_000;
 const down = (value: number) => Math.floor(value / r500) * r500;
@@ -206,7 +207,7 @@ export function postCompletedJob(demo: DemoData, job: DemoJob, today: string, cu
   entry(demo, date, `Materials and delivery for ${job.jobNumber}`, "expense", evidence, [["5000", materials, 0, job.id], ["6000", job.deliveryCostMinor, 0, job.id], ["2100", inputVat, 0], ["2000", 0, materials + job.deliveryCostMinor + inputVat]]);
   entry(demo, date, `Artisan paid for ${job.jobNumber}`, "expense", evidence, [["5200", job.artisanPayMinor, 0, job.id], ["1000", 0, job.artisanPayMinor]]);
   const later = (days: number) => isoDay(new Date(new Date(`${date}T12:00:00`).getTime() + days * DAY));
-  if (later(customerDays) <= today) { const fee = Math.round(total * 0.012); entry(demo, later(customerDays), `Payment received for ${job.jobNumber}`, "payment", evidence, [["1000", total - fee, 0], ["6200", fee, 0, job.id], ["1100", 0, total]]); }
+  if (later(customerDays) <= today) { const fee = wholeRand(total * 0.012); entry(demo, later(customerDays), `Payment received for ${job.jobNumber}`, "payment", evidence, [["1000", total - fee, 0], ["6200", fee, 0, job.id], ["1100", 0, total]]); }
   if (materials && later(supplierDays) <= today) entry(demo, later(supplierDays), `Supplier paid for ${job.jobNumber}`, "payment", evidence, [["2000", materials + job.deliveryCostMinor + inputVat, 0], ["1000", 0, materials + job.deliveryCostMinor + inputVat]]);
   const artisan = demo.artisans.find((a) => a.id === job.artisanId), supplier = demo.suppliers.find((s) => s.id === job.unitSupplierId);
   const add = (name: string | null, description: string, amount: number, code: string) => { if (amount) demo.expenses.push({ id: `exp-${demo.expenses.length + 1}`, expense_date: date, supplier_name: name, description, amount_minor: amount, account_code: code, evidence_status: evidence }); };
@@ -384,7 +385,7 @@ function buildWork(demo: DemoData, rng: Random, now: Date, start: Date, history:
       return { artisan, items };
     };
     pushRequest(demo, rng, { user, category: "kitchen", start: start_, title: place, description: start_ === "units_bought" ? "The flat-pack units are bought and in the room, still boxed." : "One straight run. The sink stays where it is.", wall, unitCount: index % 3 === 0 ? units : null, selections, status, stamp, progress, main: choose(installers, user.province, stamp), others: installers, quoteFor,
-      costs: (quote) => { const supply = quote.lineItems.find((l) => l.unit === "set")?.lineTotalMinor ?? 0, cost = Math.round(supply * 0.78), topsCost = Math.round(cost * 0.27); return { unitsCostMinor: cost - topsCost, topsCostMinor: topsCost, partsCostMinor: 0, artisanPayMinor: RATES.installPerKitchen, deliveryCostMinor: Math.round((quote.lineItems.at(-1)?.lineTotalMinor ?? 0) * 0.7) }; },
+      costs: (quote) => { const supply = quote.lineItems.find((l) => l.unit === "set")?.lineTotalMinor ?? 0, cost = wholeRand(supply * 0.78), topsCost = wholeRand(cost * 0.27); return { unitsCostMinor: cost - topsCost, topsCostMinor: topsCost, partsCostMinor: 0, artisanPayMinor: RATES.installPerKitchen, deliveryCostMinor: wholeRand((quote.lineItems.at(-1)?.lineTotalMinor ?? 0) * 0.7) }; },
       kind: "installation", units, crew: units > 8 ? 3 : 2, days: units > 8 ? 2 : units > 6 ? 1.5 : 1,
       origin: start_ === "units_bought" ? null : originFor(index, stamp, history, now) });
   };
@@ -392,7 +393,7 @@ function buildWork(demo: DemoData, rng: Random, now: Date, start: Date, history:
     const kind = repairKinds[index % repairKinds.length];
     pushRequest(demo, rng, { user, category: "kitchen", start: "repair", title: kind.title, description: kind.description, wall: null, unitCount: kind.units, selections: {}, status, stamp, progress, main: choose(tradeOf(demo, kind.trade), user.province, stamp), others: tradeOf(demo, "cabinet"),
       quoteFor: (artisan) => ({ artisan, items: [line(kind.line, kind.units, "unit", RATES.repairPerUnit), line("Parts and materials", 1, "set", tens(kind.parts * rng.between(1.25, 1.4))), line("Call-out and clean-up", 1, "job", tens(rng.between(25_000, 45_000)))] }),
-      costs: (quote) => ({ unitsCostMinor: 0, topsCostMinor: 0, partsCostMinor: kind.parts, artisanPayMinor: Math.round((quote.subtotalMinor - kind.parts) * 0.86), deliveryCostMinor: 0 }),
+      costs: (quote) => ({ unitsCostMinor: 0, topsCostMinor: 0, partsCostMinor: kind.parts, artisanPayMinor: wholeRand((quote.subtotalMinor - kind.parts) * 0.86), deliveryCostMinor: 0 }),
       kind: "repair", units: 0, crew: kind.units > 3 ? 2 : 1, days: kind.units > 3 ? 1 : 0.5, origin: null });
   };
 
@@ -475,7 +476,7 @@ function buildSuits(demo: DemoData, now: Date, ago: (d: number, h?: number) => s
   const suit = (user: DemoUser, status: DemoRequest["status"], days: number, progress: number, title: string, style: string, fabric: string, price: number) => pushRequest(demo, rng, {
     user, category: "suit", start: null, title, description: "Slim fit, for a work event.", wall: null, unitCount: null, selections: { style, fabric }, measurements: { height: 178, chest: 101, waist: 86, sleeve: 64, inseam: 80 }, status, stamp: new Date(ago(days)), progress, main: tailors[0], others: tailors,
     quoteFor: (artisan) => ({ artisan, items: [line(`${title}, made to measure`, 1, "suit", price), line("Fittings and alterations", 2, "fitting", 35_000)] }),
-    costs: (quote) => ({ unitsCostMinor: 0, topsCostMinor: 0, partsCostMinor: 0, artisanPayMinor: Math.round(quote.subtotalMinor * 0.88), deliveryCostMinor: 0 }), kind: "suit", units: 0, crew: 1, days: 4, origin: null });
+    costs: (quote) => ({ unitsCostMinor: 0, topsCostMinor: 0, partsCostMinor: 0, artisanPayMinor: wholeRand(quote.subtotalMinor * 0.88), deliveryCostMinor: 0 }), kind: "suit", units: 0, crew: 1, days: 4, origin: null });
   const u = demo.users;
   suit(u[0], "completed", 34, 0, "Navy two-piece suit", "two_piece", "navy_wool", 420_000);
   suit(u[8], "in_progress", 6, 1, "Charcoal three-piece suit", "three_piece", "charcoal_wool", 510_000);

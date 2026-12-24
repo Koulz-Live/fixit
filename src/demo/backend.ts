@@ -3,7 +3,7 @@
 
 import { readDemoData, writeDemoData } from "../lib/demo";
 import { drawing } from "./art";
-import { DEMO_VERSION, RATES, buildDemo, impactFacts, isoDay, makeQuote, managementAccounts, milestoneTitles, postCompletedJob, priceBand, sampleWorkCard, type DemoData, type DemoJob, type DemoRequest, type Line } from "./data";
+import { DEMO_VERSION, RATES, buildDemo, impactFacts, isoDay, makeQuote, managementAccounts, milestoneTitles, postCompletedJob, priceBand, sampleWorkCard, wholeRand, type DemoData, type DemoJob, type DemoRequest, type Line } from "./data";
 
 let cache: DemoData | null = null;
 function load(): DemoData {
@@ -93,11 +93,11 @@ function acceptQuote(demo: DemoData, quoteId: string) {
   if (quote.status !== "submitted" || !["open", "quoted"].includes(request.status)) fail("FORBIDDEN");
   request.quotes.forEach((q) => { if (q.status === "submitted") q.status = q.id === quoteId ? "accepted" : "declined"; });
   const id = nextId(demo, "job"), supply = quote.lineItems.filter((l) => l.unit === "set").reduce((n, l) => n + l.lineTotalMinor, 0), install = request.category === "kitchen" && request.startingPoint !== "repair", supplied = request.startingPoint === "new_install" && supply > 0;
-  const cost = Math.round(supply * 0.78), tops = supplied ? Math.round(cost * 0.27) : 0;
+  const cost = wholeRand(supply * 0.78), tops = supplied ? wholeRand(cost * 0.27) : 0;
   const job: DemoJob = {
     id, jobNumber: `${request.category === "kitchen" ? "KIT" : "SUIT"}-${new Date().getFullYear()}-${String(request.requestNumber).padStart(5, "0")}`, requestId: request.id, projectId: null, kind: install ? "installation" : request.category === "suit" ? "suit" : "repair", title: request.title, userId: request.userId, artisanId: quote.artisanId, status: "accepted", acceptedAt: nowIso(), completedAt: null, quoteId,
     milestones: milestoneTitles(request.category, request.startingPoint).map((title, i) => ({ id: `${id}-s${i + 1}`, title, description: "Add a photo of the finished stage for the buyer", status: "pending", sequence: i + 1, targetAt: new Date(Date.now() + (i + 1) * 2 * 86_400_000).toISOString(), evidence: [] })),
-    subtotalMinor: quote.subtotalMinor, unitsCostMinor: supplied ? cost - tops : 0, topsCostMinor: tops, partsCostMinor: supplied ? 0 : cost, artisanPayMinor: install ? Math.min(quote.subtotalMinor - supply, RATES.installPerKitchen) : Math.round((quote.subtotalMinor - supply) * 0.9), deliveryCostMinor: 0,
+    subtotalMinor: quote.subtotalMinor, unitsCostMinor: supplied ? cost - tops : 0, topsCostMinor: tops, partsCostMinor: supplied ? 0 : cost, artisanPayMinor: install ? Math.min(quote.subtotalMinor - supply, RATES.installPerKitchen) : wholeRand((quote.subtotalMinor - supply) * 0.9), deliveryCostMinor: 0,
     units: install ? request.unitCount ?? request.priceBand?.units ?? 7 : 0, origin: supplied ? "local" : null, unitSupplierId: supplied ? "sup-local-kzn" : null, crew: 2, days: install ? 2 : 1,
   };
   demo.jobs.push(job); request.status = "accepted"; request.jobId = id; request.updatedAt = nowIso();

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AgainstPlan, ChartCard, Columns, Lines, NoData, PairedBars, ShareBar, type Point, type Series } from "./Charts";
-import { LOCAL_TARGETS, LOCAL_TARGET_SOURCE, PROCUREMENT_BENCHMARK, buckets, compareKey, likeForLike, summarise, type Bucket, type ImpactFacts, type Summary, type View } from "./impact";
+import { LOCAL_TARGETS, LOCAL_TARGET_SOURCE, PROCUREMENT_BENCHMARK, buckets, compareKey, likeForLike, shares, summarise, type Bucket, type ImpactFacts, type Summary, type View } from "./impact";
 import { startDemo } from "./lib/demo";
 import { supabase } from "./lib/supabase";
 import { Kpi, Spark } from "./OpsKit";
@@ -13,6 +13,7 @@ const GREEN = "#4b7f2f", AMBER = "#d08c12", BLUE = "#3569a8", STONE = "#a89f91";
 const whole = (n: number) => new Intl.NumberFormat("en-ZA", { maximumFractionDigits: 0 }).format(n);
 const rand = (minor: number) => new Intl.NumberFormat("en-ZA", { style: "currency", currency: "ZAR", maximumFractionDigits: 0 }).format(minor / 100);
 const randShort = (minor: number) => { const n = minor / 100; return n >= 1e6 ? `R${(n / 1e6).toFixed(n < 1e7 ? 1 : 0)}m` : n >= 1000 ? `R${Math.round(n / 1000)}k` : `R${Math.round(n)}`; };
+const halves = (n: number) => new Intl.NumberFormat("en-ZA", { maximumFractionDigits: 1 }).format(n).replace(",", "."); // work-days include half days
 const percent = (n: number) => `${Math.round(n)}%`;
 
 type Measure = { id: string; name: string; pick: (s: Summary) => number | null; show: (n: number) => string; axis?: (n: number) => string; share?: boolean; needs?: "origin" | "supplier" | "workDays" | "trainees" };
@@ -25,7 +26,9 @@ const measures: Measure[] = [
   { id: "blackOwnedShare", name: "Spend with 51% black-owned businesses", pick: (s) => s.blackOwnedShare, show: percent, share: true, needs: "supplier" },
   { id: "jobs", name: "Jobs finished", pick: (s) => s.jobs, show: whole },
   { id: "kitchens", name: "Kitchens fitted", pick: (s) => s.installations, show: whole },
-  { id: "workDays", name: "Installer work-days", pick: (s) => s.workDays, show: whole, needs: "workDays" },
+  { id: "repairs", name: "Repairs finished", pick: (s) => s.repairs, show: whole },
+  { id: "suits", name: "Suits finished", pick: (s) => s.otherJobs, show: whole },
+  { id: "workDays", name: "Installer work-days", pick: (s) => s.workDays, show: halves, needs: "workDays" },
   { id: "artisans", name: "Artisans on Fixit, end of period", pick: (s) => s.artisans, show: whole },
   { id: "verified", name: "Artisans with a verified trade qualification", pick: (s) => s.verified, show: whole },
   { id: "traineesPassed", name: "Trainees who passed a trade test, to date", pick: (s) => s.traineesPassed, show: whole, needs: "trainees" },
@@ -82,7 +85,7 @@ function Impact({ facts }: { facts: ImpactFacts }) {
   const origin: Series[] = [{ key: "local", name: "Made here", color: GREEN }, { key: "assembled", name: "Assembled here", color: AMBER }, { key: "imported", name: "Imported", color: BLUE }, { key: "unrecorded", name: "Origin not recorded", color: STONE }];
   const fitted: Series[] = has.origin ? origin : [{ key: "unrecorded", name: "Units fitted", color: GREEN }];
   const spend: Series[] = [{ key: "local", name: has.origin ? "South African businesses" : "Finished jobs", color: GREEN }, { key: "overseas", name: "Overseas makers", color: BLUE }];
-  const kinds: Series[] = [{ key: "installations", name: "Kitchens fitted", color: GREEN }, { key: "repairs", name: "Repairs", color: AMBER }, { key: "otherJobs", name: "Other work", color: BLUE }];
+  const kinds: Series[] = [{ key: "installations", name: "Kitchens fitted", color: GREEN }, { key: "repairs", name: "Repairs", color: AMBER }, { key: "otherJobs", name: "Suits", color: BLUE }];
   const people: Series[] = [{ key: "artisans", name: "On Fixit", color: GREEN }, { key: "verified", name: "Trade qualification verified", color: BLUE }];
   const content: Series[] = [{ key: "v", name: "Local content", color: GREEN }], days: Series[] = [{ key: "v", name: "Work-days", color: GREEN }], kept: Series[] = [{ key: "v", name: "Kept in South Africa", color: GREEN }];
   const contentPoints = points((s) => ({ v: s.localContent })), unitPoints = points((s) => ({ ...s.units })), spendPoints = points((s) => ({ local: s.localSpend, overseas: s.overseas })), keptPoints = points((s) => ({ v: s.localShare })), jobPoints = points((s) => ({ installations: s.installations, repairs: s.repairs, otherJobs: s.otherJobs })), dayPoints = points((s) => ({ v: s.workDays })), peoplePoints = points((s) => ({ artisans: s.artisans, verified: s.verified }));
@@ -112,7 +115,7 @@ function Impact({ facts }: { facts: ImpactFacts }) {
     </div>
 
     <div className="ops-kpis im-kpis">
-      {tile("localContent", plan !== null ? `Plan for ${yearKey}: ${plan}%` : undefined, true)}{tile("localSpend", undefined, !has.origin)}{tile("smallShare")}{tile("blackOwnedShare")}{tile("unitsHere")}{tile("jobs", `${now.installations} kitchen${now.installations === 1 ? "" : "s"}, ${now.repairs} repair${now.repairs === 1 ? "" : "s"}`)}{tile("workDays", now.peoplePerJob ? `${now.peoplePerJob} people on an average job` : undefined)}{tile("artisans", `${now.verified} with a verified trade qualification`)}
+      {tile("localContent", plan !== null ? `Plan for ${yearKey}: ${plan}%` : undefined, true)}{tile("localSpend", undefined, !has.origin)}{tile("smallShare")}{tile("blackOwnedShare")}{tile("unitsHere")}{tile("jobs", `${now.installations} kitchen${now.installations === 1 ? "" : "s"}, ${now.repairs} repair${now.repairs === 1 ? "" : "s"}${now.otherJobs ? `, ${now.otherJobs} suit${now.otherJobs === 1 ? "" : "s"}` : ""}`)}{tile("workDays", now.peoplePerJob ? `${now.peoplePerJob} people on an average job` : undefined)}{tile("artisans", `${now.verified} with a verified trade qualification`)}
     </div>
 
     <div className="im-charts">
@@ -131,14 +134,14 @@ function Impact({ facts }: { facts: ImpactFacts }) {
       <ChartCard title={has.origin ? "Spend by province" : "Finished jobs by province"} lead={`${periodName}${other ? `, with ${otherName} underneath` : ""}.`} tag={sample} table={{ head: ["Province", periodName, ...(other ? [otherName] : [])], rows: provinces.map((p) => [p.label, rand(p.value), ...(p.before !== null ? [rand(p.before)] : [])]) }} note={`${has.origin ? "Counted where the paid business is based." : "Accepted prices before VAT, counted where the artisan works."} Backed by: Eskom SDL&I annexure (local procurement by province).`}>
         {provinces.length ? <PairedBars rows={provinces} format={rand} now={periodName} before={otherName} /> : <NoData>{has.origin ? "No spend recorded" : "No finished jobs"} in {periodName}.</NoData>}</ChartCard>
 
-      {has.supplier && <ChartCard title="Who the money reaches" lead="South African spend by business size and ownership." tag={sample} series={sizeParts(now).map((p) => ({ key: p.name, name: p.name, color: p.color }))} table={{ head: ["Share of spend", periodName, ...(before ? [otherName] : [])], rows: ([["EME", (s) => s.eme], ["QSE", (s) => s.qse], ["Larger", (s) => s.large]] as [string, (s: Summary) => number][]).map(([name, pick]) => [name, ...[now, ...(before ? [before] : [])].map((s) => s.localSpend ? percent((pick(s) / s.localSpend) * 100) : "none")]).concat([["At least 51% black-owned", ...[now, ...(before ? [before] : [])].map((s) => s.blackOwnedShare === null ? "none" : percent(s.blackOwnedShare))]]) }} note="Totals only, no names. Backed by: Eskom SDL&I annexure (EME and QSE definitions); IPAP p49; NDP 2030.">
+      {has.supplier && <ChartCard title="Who the money reaches" lead="South African spend by business size and ownership." tag={sample} series={sizeParts(now).map((p) => ({ key: p.name, name: p.name, color: p.color }))} table={{ head: ["Share of spend", periodName, ...(before ? [otherName] : [])], rows: ["EME", "QSE", "Larger"].map((name, i) => [name, ...[now, ...(before ? [before] : [])].map((s) => s.localSpend ? percent(shares([s.eme, s.qse, s.large])[i]) : "none")]).concat([["At least 51% black-owned", ...[now, ...(before ? [before] : [])].map((s) => s.blackOwnedShare === null ? "none" : percent(s.blackOwnedShare))]]) }} note="Totals only, no names. Backed by: Eskom SDL&I annexure (EME and QSE definitions); IPAP p49; NDP 2030.">
         <ShareBar title={periodName} parts={sizeParts(now)} />{before && <ShareBar title={otherName} parts={sizeParts(before)} />}
         <h3 className="ch-sub">At least 51% black-owned</h3><ShareBar title={periodName} parts={ownParts(now)} />{before && <ShareBar title={otherName} parts={ownParts(before)} />}</ChartCard>}
-      <ChartCard title="Jobs finished" lead={`Kitchens, repairs and other work, by ${view}.`} tag={sample} series={kinds} table={table(jobPoints, kinds, whole)}>
+      <ChartCard title="Jobs finished" lead={`Kitchens, repairs and suits, by ${view}.`} tag={sample} series={kinds} table={table(jobPoints, kinds, whole)}>
         {any ? <Columns points={jobPoints} series={kinds} format={whole} label={`Jobs finished by ${view}`} onPick={setChosen} /> : <NoData>No finished jobs yet.</NoData>}</ChartCard>
 
-      {has.workDays && <ChartCard title="Work supported" lead="Installer work-days on finished jobs." tag={sample} table={table(dayPoints, days, whole)} note="An estimate of work supported, not a formal job count. Backed by: Eskom SDL&I annexure (job creation); NDP 2030.">
-        <Columns points={dayPoints} series={days} format={whole} label={`Work-days by ${view}`} onPick={setChosen} /></ChartCard>}
+      {has.workDays && <ChartCard title="Work supported" lead="Installer work-days on finished jobs." tag={sample} table={table(dayPoints, days, halves)} note="An estimate of work supported, not a formal job count. Backed by: Eskom SDL&I annexure (job creation); NDP 2030.">
+        <Columns points={dayPoints} series={days} format={halves} label={`Work-days by ${view}`} onPick={setChosen} /></ChartCard>}
       <ChartCard title="Artisans and skills" lead="Running totals at the end of each period." tag={sample} series={people} table={{ head: ["Period", "On Fixit", "Verified", ...(has.trainees ? ["Trainees placed", "Passed a trade test"] : [])], rows: shown.map((b) => { const s = summaries.get(b.key)!; return [b.label, whole(s.artisans), whole(s.verified), ...(has.trainees ? [whole(s.trainees), whole(s.traineesPassed)] : [])]; }) }} note="Backed by: Eskom SDL&I annexure (skills development); NDP 2030.">
         {now.artisans || facts.months.some((m) => m.artisansJoined) ? <Lines points={peoplePoints} series={people} format={whole} label={`Artisans by ${view}`} onPick={setChosen} /> : <NoData>No published artisans yet.</NoData>}
         {has.trainees && <div className="im-tiles"><div><strong>{now.trainees}</strong><small>Trainees placed on jobs, to date</small></div><div><strong>{now.traineesPassed}</strong><small>Passed a trade test, to date</small></div></div>}</ChartCard>

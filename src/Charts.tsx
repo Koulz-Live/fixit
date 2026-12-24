@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { shares } from "./impact";
 
 // Small SVG charts for the impact page: columns, lines and bars. They draw at the width they are given,
 // show exact values on hover, tap or keyboard focus, and each can be read as a table instead.
@@ -110,6 +111,6 @@ export function PairedBars({ rows, format, now, before }: { rows: { label: strin
 
 // One bar split into shares that add up to 100%.
 export function ShareBar({ title, parts }: { title: string; parts: { name: string; value: number; color: string }[] }) {
-  const total = parts.reduce((n, p) => n + p.value, 0);
-  return <div className="ch-share"><span>{title}</span>{total ? <><div>{parts.filter((p) => p.value > 0).map((p) => { const share = Math.round((p.value / total) * 100); return <i key={p.name} style={{ flexGrow: p.value, background: p.color }} title={`${p.name}: ${share}%`}>{share >= 9 ? `${share}%` : ""}</i>; })}</div></> : <em>No spend recorded</em>}</div>;
+  const total = parts.reduce((n, p) => n + p.value, 0), percents = shares(parts.map((p) => p.value));
+  return <div className="ch-share"><span>{title}</span>{total ? <><div>{parts.map((p, i) => { const share = percents[i]; return p.value > 0 && <i key={p.name} style={{ flexGrow: p.value, background: p.color }} title={`${p.name}: ${share}%`}>{share >= 9 ? `${share}%` : ""}</i>; })}</div></> : <em>No spend recorded</em>}</div>;
 }
