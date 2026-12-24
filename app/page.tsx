@@ -10,7 +10,7 @@ const steps = [
   { title: "Send photos and sizes", line: "A few photos and rough measurements are enough to start." },
   { title: "See a mockup and a rough price", line: "An image-generation model shows the finish in your room, with a price range." },
   { title: "Compare local quotes", line: "Installers and tailors quote on the same clear brief." },
-  { title: "Accept and track the job", line: "Every step, photo and payment stays in one place." },
+  { title: "Accept and track the job", line: "Every step, photo and quote stays in one place." },
 ];
 
 function Img({ photo, className, eager }: { photo: (typeof photos)[keyof typeof photos]; className?: string; eager?: boolean }) {

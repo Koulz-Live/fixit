@@ -24,8 +24,8 @@ type Workspace = { category: Category; maker: { tenantId: string | null; trading
 
 const BUCKET = "design-media";
 const copy = {
-  kitchen: { name: "Kitchens", maker: "Installer", makers: "installers", job: "installation" },
-  suit: { name: "Suits", maker: "Tailor", makers: "tailors", job: "tailoring" },
+  kitchen: { name: "Kitchens", maker: "Installer", aMaker: "an installer", makers: "installers", job: "installation" },
+  suit: { name: "Suits", maker: "Tailor", aMaker: "a tailor", makers: "tailors", job: "tailoring" },
 } as const;
 const startingPoints = [
   { code: "new_install", label: "New kitchen", detail: "I still need to buy precut units and want them fitted" },
@@ -152,7 +152,7 @@ export default function DesignStudio({ user, signOutPath, category }: { user: { 
     </div>
     {message && <div className="ds-message" role="status">{message}<button aria-label="Dismiss" onClick={() => setMessage("")}>×</button></div>}
     {!data ? <div className="ds-empty" aria-busy="true">Loading…</div>
-      : view === "maker" && !isMaker ? <MakerProfile category={category} workspace={data} busy={busy} onSave={(values) => run(async () => { const { error } = await supabase.rpc("set_design_maker_profile", values); if (error) throw error; }, `You're set up as a ${words.maker.toLowerCase()}. Open requests show below.`)} />
+      : view === "maker" && !isMaker ? <MakerProfile category={category} workspace={data} busy={busy} onSave={(values) => run(async () => { const { error } = await supabase.rpc("set_design_maker_profile", values); if (error) throw error; }, `You're set up as ${words.aMaker}. Open requests show below.`)} />
       : composing ? <NewRequest category={category} catalogue={data.catalogue} busy={busy} initialStart={startWith} onCancel={() => setComposing(false)} onCreate={async (input) => {
           const id = await run(async () => {
             const photoPaths: string[] = [];
@@ -417,6 +417,7 @@ function QuoteForm({ request, category, myQuote, busy, run }: { request: DesignR
   return <section className="ds-quoteform">
     <span>{myQuote ? `YOUR QUOTE ${myQuote.quoteNumber} · ${label(myQuote.status).toUpperCase()}` : "YOUR QUOTE"}</span>
     {closed ? <p className="ds-hint">{myQuote?.status === "declined" ? "The buyer chose another quote." : "This request is closed."}</p> : <>
+      <p className="ds-hint">For each line, give the quantity, then the price each in rand.</p>
       <div className="ds-lines">{lines.map((line, index) => <div key={index} className="ds-line">
         <input aria-label="Description" value={line.description} onChange={(event) => patch(index, "description", event.target.value)} placeholder="Work or item" />
         <input aria-label="Quantity" inputMode="decimal" value={line.quantity} onChange={(event) => patch(index, "quantity", event.target.value)} />
@@ -478,7 +479,7 @@ function MakerProfile({ category, workspace, busy, onSave }: { category: Categor
   const [city, setCity] = useState("");
   const toggle = (value: Category) => setCategories(categories.includes(value) ? categories.filter((item) => item !== value) : [...categories, value]);
   return <section className="ds-form">
-    <h1>Quote as a {words.maker.toLowerCase()}</h1>
+    <h1>Quote as {words.aMaker}</h1>
     <p className="ds-hint">Set up your business once. Buyers see your trading name and area on each quote.</p>
     <label>Trading name<input value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Thabo's Kitchen Fitting" /></label>
     <fieldset><legend>What you quote for</legend>

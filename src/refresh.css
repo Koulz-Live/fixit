@@ -60,3 +60,43 @@
 .login-form form>button{background:var(--fx-olive);border-radius:999px}
 .login-form form>button:hover{background:var(--fx-olive-2)}
 .login-form input,.login-form select{background:#fff;border-color:var(--fx-line)}
+
+/* Demo run-through, 24 December 2026 */
+/* Rough price card: the card turned white, so its link and price breakdown need dark text */
+.ds-band .ds-link{color:var(--fx-ink)}
+.ds-band ul{color:var(--fx-ink-2);margin:4px 0 0}
+.ds-band li{margin:6px 0}
+/* Kitchen and suit pages: same round buttons as the home page, and room around notes and labels */
+.ds-primary,.ds-secondary{border-radius:999px}
+.ds-secondary{margin-top:10px}
+.ds-mockups>span{margin-bottom:8px}
+.ds-compare p{margin:0 0 14px}
+.ds-totals :is(b,strong){text-align:right}
+.ds-compare h3,.ds-workcard h3,.ds-workcard h4{font-weight:700}
+.ds-shell :is(.ds-check,.ds-consent) input{margin-top:0;flex:none}
+/* Dashboard: the greeting and second button were pale text on a white card */
+.welcome-panel>div:first-child>span{color:var(--fx-clay)}
+.welcome-panel button:first-child{background:var(--fx-olive);color:#fff}
+.welcome-panel button:last-child{color:var(--fx-ink);border-color:var(--fx-ink)}
+.mp-kpis{border:1px solid var(--fx-line);border-radius:var(--fx-radius);background:#fff;margin-top:16px;overflow:hidden}
+progress{appearance:none;border:0;border-radius:999px;overflow:hidden;background:var(--fx-sand-2)}
+progress::-webkit-progress-bar{background:var(--fx-sand-2)}
+progress::-webkit-progress-value{background:var(--fx-olive)}
+progress::-moz-progress-bar{background:var(--fx-olive)}
+/* Repairs and assistant pages: rounded like the rest */
+.fur-projects button{border-radius:14px}
+.fur-upload label,.fur-brief textarea,.ai-input :is(textarea,select),.ai-empty,.ai-privacy{border-radius:12px}
+.fur-upload small{margin-top:8px}
+.fur-brief button{margin-bottom:12px}
+.ai-input{border-radius:var(--fx-radius);border-color:var(--fx-line);box-shadow:var(--fx-shadow)}
+.ai-main>header>a{border-radius:999px;padding:9px 16px}
+/* Admin, finance and security cards */
+.ops-card p+:is(.ops-btn,.ops-perms){margin-top:12px}
+.ops-tabs{scrollbar-width:none}
+/* Home page */
+.fx-utility a{flex:none;white-space:nowrap}
+.fx-band p{color:#e9e6da}
+@media(max-width:719px){
+  .fx-trust,.fx-app .ds-trust{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+  .fur-main>header{flex-wrap:wrap;gap:10px}
+}

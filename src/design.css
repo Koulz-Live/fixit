@@ -94,7 +94,7 @@
 
 /* Request form */
 .ds-form h1,.ds-detail h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:4px 0 12px}
-.ds-form fieldset{border:0;border-top:1px solid var(--ds-line);padding:16px 0 6px;margin:0}
+.ds-form fieldset{border:0;border-top:1px solid var(--ds-line);padding:10px 0 6px;margin:26px 0 0}
 .ds-form legend{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding-right:8px}
 .ds-form h3{font-size:13px;color:var(--ds-ink-2);margin:14px 0 6px;font-weight:700}
 .ds-hint{font-size:13px;color:var(--ds-muted);margin:6px 0}
@@ -168,10 +168,12 @@
 .ds-compare li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--ds-line)}
 .ds-compare p{font-size:13px;color:var(--ds-ink-2)}
 .ds-lines{display:grid;gap:10px;margin:12px 0}
-.ds-line{display:grid;grid-template-columns:1fr 64px 96px;gap:6px;align-items:center}
-.ds-line input:first-child{grid-column:1/-1}
-.ds-line b{font-size:13px;text-align:right;grid-row:2}
-.ds-line button{border:0;background:transparent;color:#a3261b;font-size:20px;grid-row:2}
+.ds-line{display:grid;grid-template-columns:64px minmax(0,1fr) auto 44px;gap:6px 8px;align-items:center}
+.ds-line input:nth-child(1){grid-area:1/1/2/-1}
+.ds-line input:nth-child(2){grid-area:2/1}
+.ds-line input:nth-child(3){grid-area:2/2}
+.ds-line b{grid-area:2/3;font-size:14px;text-align:right;min-width:72px;white-space:nowrap}
+.ds-line button{grid-area:2/4;border:0;background:transparent;color:#a3261b;font-size:20px}
 .ds-totals{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px;background:var(--ds-sand);border-radius:12px;margin:12px 0}
 .ds-totals strong{font-size:20px}
 .ds-job h2{font-size:20px;margin:6px 0}
@@ -205,6 +207,7 @@
   .ds-cards{grid-template-columns:repeat(3,1fr)}
   .ds-starts{grid-template-columns:repeat(3,1fr)}
   .ds-grid{grid-template-columns:1.2fr 1fr}
+  .ds-line{grid-template-columns:90px 200px minmax(0,1fr) 44px}
   .ds-compare{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
   .ds-form{max-width:780px}
   .ds-measure{grid-template-columns:repeat(4,1fr)}
