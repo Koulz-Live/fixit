@@ -81,4 +81,9 @@ export function summarise(facts: ImpactFacts, months: string[]) {
     artisansJoined: t((m) => m.artisansJoined), artisans: add(upTo, (m) => m.artisansJoined), verified: add(upTo, (m) => m.artisansVerified), trainees: add(upTo, (m) => m.traineesStarted), traineesPassed: add(upTo, (m) => m.traineesPassed),
   };
 }
+// Whole percentages that still add up to 100, and to any running total shown elsewhere on the page.
+export function shares(values: number[]) {
+  const total = values.reduce((a, b) => a + b, 0); let sum = 0, shown = 0;
+  return values.map((value) => { if (!total) return 0; sum += value; const upTo = Math.round(Math.round((sum / total) * 1000) / 10), part = upTo - shown; shown = upTo; return part; });
+}
 export type Summary = ReturnType<typeof summarise>;

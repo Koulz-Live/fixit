@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { RATES, buildDemo, impactFacts, managementAccounts, priceBand } from "../src/demo/data.ts";
-import { buckets, compareKey, emptyMonth, likeForLike, summarise } from "../src/impact.ts";
+import { buckets, compareKey, emptyMonth, likeForLike, shares, summarise } from "../src/impact.ts";
 
 const sum = (list) => list.reduce((a, b) => a + b, 0);
 // The demo is rebuilt from today's date, so check several days, including a month and a year boundary.
@@ -19,6 +19,7 @@ for (const day of ["2026-12-24", "2026-12-29", "2026-12-31", "2027-01-01", "2027
 
   for (const e of demo.journal) { assert.equal(sum(e.lines.map((l) => l.debit)), sum(e.lines.map((l) => l.credit)), `${e.description} balances`); assert.ok(e.date <= day, "nothing is posted in the future"); }
   const s = accounts.summary;
+  for (const a of accounts.accounts.filter((x) => ["revenue", "expense"].includes(x.type))) assert.equal(a.balanceMinor % 100, 0, `${a.name} is whole rand, so the income statement adds up on screen`);
   assert.equal(s.assetsMinor - s.liabilitiesMinor, s.equityMinor + s.profitMinor, "balance sheet balances");
   assert.ok(code(accounts, "1000") > 0, "bank is not overdrawn");
   assert.equal(sum(accounts.monthly.map((m) => m.revenueMinor)), s.revenueMinor); assert.equal(accounts.monthly.length, 12);
@@ -39,6 +40,11 @@ for (const day of ["2026-12-24", "2026-12-29", "2026-12-31", "2027-01-01", "2027
       assert.equal(x.customerValue, book.summary.revenueMinor, `${period.label}: revenue agrees with Finance`);
       assert.equal(x.localSpend + x.overseas, x.materials + x.artisanPay, `${period.label}: spend is all accounted for`);
       assert.equal(x.eme + x.qse + x.large, x.localSpend);
+      // What a reader can add up on the page: whole rand, named job types, and percentages that reach 100.
+      assert.equal(x.jobs, x.installations + x.repairs + x.otherJobs);
+      for (const value of [x.materials, x.artisanPay, x.localSpend, x.overseas, ...Object.values(x.provinces)]) assert.equal(value % 100, 0, `${period.label}: whole rand`);
+      assert.equal(x.workDays * 2 % 1, 0, `${period.label}: work-days are whole or half days`);
+      if (x.localSpend) { const [eme, qse, large] = shares([x.eme, x.qse, x.large]); assert.equal(eme + qse + large, 100); assert.equal(eme + qse, Math.round(x.smallShare), `${period.label}: the bar agrees with the small business tile`); }
       assert.ok(x.verified <= x.artisans && x.traineesPassed <= x.trainees);
       if (!period.unfinished) assert.ok(x.jobs > 0, `${period.label} has jobs`);
     });
