@@ -11,7 +11,7 @@ const main: Item[] = [
   { href: "/kitchen", label: "Kitchens", icon: "kitchen" },
   { href: "/suits", label: "Suits", icon: "suit" },
   { href: "/furniture", label: "Repairs", icon: "tool" },
-  { href: "/assistant", label: "AI assistant", icon: "spark" },
+  { href: "/assistant", label: "Digital assistant", icon: "spark" },
   { href: "/finance", label: "Finance", icon: "chart" },
 ];
 

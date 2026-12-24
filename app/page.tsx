@@ -8,7 +8,7 @@ const projects = [
 
 const steps = [
   { title: "Send photos and sizes", line: "A few photos and rough measurements are enough to start." },
-  { title: "See a mockup and a rough price", line: "Fixit's AI shows the finish in your room with a price range." },
+  { title: "See a mockup and a rough price", line: "An image-generation model shows the finish in your room, with a price range." },
   { title: "Compare local quotes", line: "Installers and tailors quote on the same clear brief." },
   { title: "Accept and track the job", line: "Every step, photo and payment stays in one place." },
 ];
@@ -57,7 +57,7 @@ export default function Home() {
       <div className="fx-band-copy">
         <span className="fx-eyebrow">For installers and tailors</span>
         <h2 id="fx-makers">Quote on clear briefs. Build your track record.</h2>
-        <p>Every request arrives with photos, sizes and an AI work card, so you can price it properly. Each finished job adds to a record your clients and lenders can trust.</p>
+        <p>Every request arrives with photos, sizes and a model-drafted work card, so you can price it properly. Each finished job adds to a record your clients and lenders can trust.</p>
         <a className="fx-btn fx-btn-light" href="/login?mode=signup&amp;role=artisan">Join as an installer <span aria-hidden="true">→</span></a>
       </div>
     </section>

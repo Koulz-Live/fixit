@@ -4,7 +4,7 @@ import { requireIdentity, statusFor, type ApiIdentity } from "./_supabase.js";
 import { enforceRequestPolicy, recordSecurityEvent } from "./_security.js";
 import { structuredResponse, type JsonSchema } from "./_openai.js";
 
-// Kitchen and suit requests: AI work card (text model) and AI mockup (image model).
+// Kitchen and suit requests: work card (OpenAI language model) and mockup (OpenAI image-generation model).
 // Photos and mockups live in the private "design-media" bucket; the browser never sends image bytes here.
 
 const BUCKET = "design-media";

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 const OPERATOR = "BetaX (Pty) Ltd";
 const REGISTRATION = "2020/940680/07";
 const CONTACT = "servicedesk@betax.co.za";
-const UPDATED = "23 December 2026";
+const UPDATED = "24 December 2026";
 
 function Shell({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   return <main className="lg-shell">
@@ -42,20 +42,20 @@ export function PrivacyPolicy() {
     <ul>
       <li>To run your account and show your requests, quotes and jobs to the right people.</li>
       <li>To work out an indicative price range for a kitchen. This range is a rough guide, not a quote.</li>
-      <li>To create AI work cards and AI picture mockups when you ask for them.</li>
+      <li>To generate work cards and picture mockups with OpenAI models when you ask for them.</li>
       <li>To keep Fixit secure, investigate problems and keep an audit trail of important actions.</li>
     </ul>
     <p>We do not sell your personal information, and Fixit does not use advertising trackers.</p>
 
-    <h2>AI features</h2>
-    <p>When you ask for an AI work card or mockup, Fixit sends your request details and the photo you chose to OpenAI to produce the result. For text drafts we switch off OpenAI's option to store responses. Picture mockups are made with OpenAI's image service under OpenAI's API terms. We send OpenAI a scrambled identifier instead of your name or email. The finished mockup is saved in your Fixit account.</p>
+    <h2>Model-generated work cards and mockups</h2>
+    <p>When you ask for a generated work card or mockup, Fixit sends your request details and the photo you chose to OpenAI, whose language model drafts work cards and whose image-generation model produces mockups. For text drafts we switch off OpenAI's option to store responses. Picture mockups are made with OpenAI's image service under OpenAI's API terms. We send OpenAI a scrambled identifier instead of your name or email. The finished mockup is saved in your Fixit account.</p>
 
     <h2>Who we share it with</h2>
     <ul>
       <li><b>Other Fixit users:</b> artisans and installers who can quote on your request see its details and photos. Once you accept a quote, that artisan or installer sees what they need to do the job.</li>
       <li><b>Supabase:</b> stores Fixit's database, sign-in records and uploaded files. Fixit's Supabase project is hosted in Ireland.</li>
       <li><b>Vercel:</b> hosts the Fixit website and the services behind it. Vercel may process requests in the United States.</li>
-      <li><b>OpenAI:</b> processes AI requests as described above, in the United States.</li>
+      <li><b>OpenAI:</b> runs the models described above, in the United States.</li>
       <li><b>Google, Microsoft or Facebook:</b> only if you choose to sign in with one of them.</li>
       <li><b>Authorities:</b> where the law requires us to.</li>
     </ul>
@@ -97,7 +97,7 @@ export function DataDeletion() {
     <h2>What we delete</h2>
     <ul>
       <li>Your account, name, email address and sign-in details.</li>
-      <li>Your requests, photos, measurements and AI mockups.</li>
+      <li>Your requests, photos, measurements and generated mockups.</li>
       <li>Your artisan or installer profile, if you have one.</li>
     </ul>
 

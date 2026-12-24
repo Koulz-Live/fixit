@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
   const title = "Enterprise Greenfield Architecture";
-  const description = "TOGAF-aligned digital delivery and AI context reference architecture.";
+  const description = "TOGAF-aligned digital delivery and model context reference architecture.";
   return {
     title,
     description,
