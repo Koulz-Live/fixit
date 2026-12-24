@@ -9,7 +9,8 @@ type P2 = { x: number; y: number; d: number };
 
 export type Finish = { door: string; top: string; handle: string };
 export type Module = "tall" | "drawers" | "sink" | "doors" | "oven";
-export type Camera = { yaw: number; pitch: number; frame: number; fov: number; x: number; y: number; z: number };
+/** `frame` is the height kept in view, in metres; `wide` the width, 1.42 times the height unless given. */
+export type Camera = { yaw: number; pitch: number; frame: number; wide?: number; fov: number; x: number; y: number; z: number };
 
 export type Scene = {
   cam: Camera;
@@ -85,7 +86,7 @@ export function drawKitchen(ctx: Ctx, w: number, h: number, s: Scene, layer?: Ct
   if (w < 2 || h < 2) return;
   const { cam } = s;
   // Fit the framed height, and on narrow screens the framed width too.
-  const frame = Math.max(cam.frame, (cam.frame * 1.42 * h) / w);
+  const frame = Math.max(cam.frame, ((cam.wide ?? cam.frame * 1.42) * h) / w);
   const dist = frame / 2 / Math.tan(cam.fov / 2), px = h / 2 / Math.tan(cam.fov / 2);
   const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), sp = Math.sin(cam.pitch), cp = Math.cos(cam.pitch);
   const eye: P3 = [cam.x + sy * cp * dist, cam.y + sp * dist, cam.z + cy * cp * dist];
@@ -452,7 +453,7 @@ export const views = {
 } satisfies Record<string, Camera>;
 
 /** The wall seen almost straight on, sized to the length someone typed in. */
-export const wallView = (length: number): Camera => ({ yaw: -0.2, pitch: 0.24, frame: Math.max(2.9, length * 0.86), fov: 0.42, x: length / 2, y: 0.98, z: 0.5 });
+export const wallView = (length: number): Camera => ({ yaw: -0.2, pitch: 0.24, frame: 3.25, wide: length + 0.75, fov: 0.42, x: length / 2 + 0.06, y: 1.0, z: 0.5 });
 
 export function storyScene(p: number, scene: Scene): Scene {
   const s = scene;

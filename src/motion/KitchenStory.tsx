@@ -41,6 +41,7 @@ export default function KitchenStory() {
         <span className="fx-eyebrow">From floor plan to first supper</span>
         <h2 id="fx-how">How Fixit works</h2>
         <ol>{steps.map((step, index) => <li key={step.title} className={index === active ? "now" : index < active ? "done" : ""} aria-current={index === active ? "step" : undefined}><i aria-hidden="true">{index + 1}</i><div><b>{step.title}</b><p>{step.line}</p></div></li>)}</ol>
+        <small className="ks-note">Illustration drawn by Fixit. Your own mockup is made from your photos.</small>
       </div>
       <KitchenCanvas className="ks-canvas" frame={frame} still={() => storyScene(0, scene.current)} label={label} />
     </div>

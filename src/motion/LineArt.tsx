@@ -34,7 +34,7 @@ export function JobPlan() {
       {[382, 412, 442].map((x) => <circle key={x} cx={x} cy="164" r="7" />)}
     </g>
     <path className="jp-route-bed" d="M270 352V262H206V160H262C290 160 270 112 312 112H340C352 112 352 92 372 92H414" /><path className="jp-route" pathLength={1} d="M270 352V262H206V160H262C290 160 270 112 312 112H340C352 112 352 92 372 92H414" />
-    {[[270, 292, "1", "Search", "start"], [206, 214, "2", "Quote", "end"], [240, 160, "3", "Appoint", "middle"], [414, 92, "4", "Verify", "start"]].map(([x, y, n, text, anchor], i) => <g key={n} className="jp-stop" style={{ ["--d" as string]: `${1.5 + i * 0.45}s` }}><circle cx={x} cy={y} r="13" /><text x={x} y={Number(y) + 4.5} textAnchor="middle">{n}</text><text className="jp-name" x={anchor === "start" ? Number(x) + 20 : anchor === "end" ? Number(x) - 20 : x} y={anchor === "middle" ? Number(y) + 32 : Number(y) + 5} textAnchor={anchor as "start"}>{text}</text></g>)}
+    {[[270, 300, "1", "Search", "end"], [206, 236, "2", "Quote", "start"], [240, 160, "3", "Appoint", "middle"], [414, 92, "4", "Verify", "start"]].map(([x, y, n, text, anchor], i) => <g key={n} className="jp-stop" style={{ ["--d" as string]: `${1.5 + i * 0.45}s` }}><circle cx={x} cy={y} r="13" /><text x={x} y={Number(y) + 4.5} textAnchor="middle">{n}</text><text className="jp-name" x={anchor === "start" ? Number(x) + 20 : anchor === "end" ? Number(x) - 20 : x} y={anchor === "middle" ? Number(y) + 32 : Number(y) + 5} textAnchor={anchor as "start"}>{text}</text></g>)}
     <text className="jp-label" x="389" y="194" textAnchor="middle">KITCHEN</text>
   </svg></div>;
 }

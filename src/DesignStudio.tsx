@@ -247,6 +247,7 @@ function NewRequest({ category, catalogue, busy, initialStart, onCancel, onCreat
   const [measurements, setMeasurements] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(false);
   const [note, setNote] = useState("");
+  useEffect(() => { window.scrollTo(0, 0); }, []); // the form opens at its first question, not half way down
   const pick = (type: string) => (code: string) => setSelections((current) => ({ ...current, [type]: code }));
 
   async function choose(files?: FileList | null) {

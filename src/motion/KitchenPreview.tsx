@@ -20,13 +20,13 @@ export default function KitchenPreview({ length, finish, names }: { length: numb
     s.width = Math.abs(shownWall.current - wall) < 0.004 ? wall : shownWall.current;
     s.modules = modulesFor(Math.max(1, Math.min(count, Math.floor(s.width / 0.6 + 0.02))));
     s.cam = wallView(s.width); s.finish = finish; s.time = time;
-    s.measure = clamp(t / 0.7); s.units = clamp(lerp(0.35, 1, t / 0.9)); s.tops = clamp((t - 0.35) / 0.8); s.uppers = clamp((t - 0.6) / 0.9);
+    s.measure = clamp(t / 0.7); s.units = clamp(lerp(0.35, 1, t / 0.9)); s.tops = clamp((t - 0.35) / 0.8); s.life = clamp((t - 1.1) / 0.7); s.uppers = clamp((t - 0.6) / 0.9);
     washing.current = clamp(washing.current + delta / 0.8); s.wash = washing.current; if (washing.current >= 1) s.from = undefined;
     if (t > 2.2 && washing.current >= 1 && s.width === wall) quiet.current = true;
     return s;
   };
   return <figure className="kp">
-    <figcaption><b>Your kitchen so far</b><span>{wall.toFixed(wall % 1 ? 2 : 1).replace(/0$/, "")} m wall</span></figcaption>
+    <figcaption><b>Your kitchen so far</b><span>{Number(wall.toFixed(2))} m wall</span></figcaption>
     <KitchenCanvas className="kp-canvas" frame={frame} still={make} redraw={`${wall}|${key}`} label={`Drawing of units along a ${wall} metre wall: ${[names.door && `${names.door} doors`, names.top && `${names.top} worktop`, names.handle && `${names.handle} handles`].filter(Boolean).join(", ")}.`} />
     <ul>{names.door && <li>{names.door}</li>}{names.top && <li>{names.top}</li>}{names.handle && <li>{names.handle}</li>}</ul>
     <small>A sketch of your choices, not a design. The installer checks the sizes and layout on site.</small>

@@ -45,6 +45,7 @@
 .ks-copy li b{font-size:18px;line-height:1.3}
 .ks-copy li p{margin:2px 0 0;color:var(--fx-ink-2);font-size:15px;line-height:1.45}
 .ks-canvas{display:block;width:100%;height:100%;min-height:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%);mask-image:linear-gradient(90deg,transparent,#000 5%)}
+.ks-note{display:none;color:var(--fx-muted);font-size:12.5px;margin-top:14px}
 .ks-stills{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 .ks-stills li{background:#fff;border:1px solid var(--fx-line);border-radius:var(--fx-radius);box-shadow:var(--fx-shadow);padding:14px 16px 18px;display:grid;grid-template-columns:34px 1fr;gap:2px 12px}
 .ks-stills canvas{grid-column:1/-1;width:100%;height:240px;display:block;margin-bottom:10px}
@@ -54,6 +55,7 @@
 @media(min-width:960px){
   .ks-pin{grid-template-rows:none;grid-template-columns:minmax(330px,31%) minmax(0,1fr);align-items:center;padding:112px 0 0 max(20px,calc((100vw - 1320px)/2))}
   .ks-copy{padding:0 0 60px 20px}
+  .ks-note{display:block}
   .ks-copy ol{gap:0;margin-top:26px}
   .ks-copy li{grid-area:auto;opacity:1;transform:none;padding:15px 0;border-top:1px solid var(--fx-line);align-items:start}
   .ks-copy li:last-child{border-bottom:1px solid var(--fx-line)}
@@ -134,7 +136,7 @@
   .ds-form-drawn>.ds-back,.ds-form-drawn>.ds-primary{justify-self:start}
   .ds-form-drawn>.kp{grid-column:2;grid-row:2/span 12;align-self:start;position:sticky;top:24px;margin:0}
   .fx-demo .ds-form-drawn>.kp{top:70px}
-  .kp-canvas{height:380px}
+  .kp-canvas{height:340px}
 }
 
 /* ---------- Line drawings ---------- */
@@ -201,7 +203,11 @@
 .wa-repair .wa-door-2,.wa-repair_and_installation .wa-door-2{transform:scaleX(.2);transform-origin:286px 150px}
 @media(max-width:560px){.wa{grid-template-columns:1fr}.wa figcaption{padding:0 18px 18px}}
 .fur-brief .wa{margin:14px 0 18px}
-.fur-overview>div>.wa{margin-top:22px;max-width:640px}
+.fur-overview>div>.wa{margin-top:22px;max-width:760px}
+/* The workflow as one rail: finished steps are joined, the current one is marked */
+.fur-overview aside>div{position:relative}
+.fur-overview aside>div:not(:last-child)::after{content:"";position:absolute;left:4px;top:calc(100% - 9px);width:2px;height:18px;border-radius:2px;background:var(--fx-line)}
+.fur-overview aside>div.done:has(+.done)::after{background:var(--fx-olive);transform-origin:top}
 /* Two small things on the same cards that were hard to read or square-cornered */
 .fur-projects button.active :is(b,i){color:#f1e3cd}
 .fur-tags b{border-radius:999px}
@@ -254,6 +260,7 @@
   .wa-repair_and_installation .wa-unit{animation:wa-lift 1.5s var(--mo-out) 1.5s both}
   .wa-repair_and_installation .wa-bubble{animation:wa-bubble 2.2s ease-in-out 2.5s both}.wa-repair_and_installation .wa-screws{animation:mo-fade .5s 3.3s both}
   .fur-overview aside>div.done{animation:mo-up .5s var(--mo-out) both}
+  .fur-overview aside>div.done::after{animation:mo-rule-y .5s ease-out .5s both}
 }
 @keyframes wa-rehang{from{transform:rotate(11deg)}}
 @keyframes wa-from-l{from{opacity:0;transform:translateX(-70px)}}
