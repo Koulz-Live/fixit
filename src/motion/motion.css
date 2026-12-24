@@ -92,6 +92,7 @@
 .kd-time input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:7px solid var(--fx-olive);box-shadow:0 2px 8px rgba(42,37,31,.3)}
 .kd-time input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:7px solid var(--fx-olive);box-shadow:0 2px 8px rgba(42,37,31,.3)}
 .kd-note{display:block;max-width:1320px;margin:22px auto 0;color:var(--fx-ink-2);font-size:12.5px}
+@media(max-width:959px){.kd-grid{display:flex;flex-direction:column;gap:0}.kd-copy{display:contents}.kd-stage{order:1;margin-bottom:26px}.kd-copy>:is(fieldset,.fx-btn){order:2}.kd-copy>.fx-btn{align-self:flex-start}}
 @media(min-width:960px){.kd{padding:96px 40px 48px}.kd-grid{grid-template-columns:minmax(300px,29%) minmax(0,1fr);align-items:center;gap:32px}}
 
 /* ---------- Home: arrivals ---------- */

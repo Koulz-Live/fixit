@@ -7,6 +7,11 @@ window.requestAnimationFrame = ((f: FrameRequestCallback) => window.setTimeout((
 const query = new URLSearchParams((window as any).__check ?? location.search), page = query.get("p") ?? "home";
 const user = { id: "check", name: "Test Admin", email: "Demo mode, sample data" };
 if (page !== "home") sessionStorage.setItem("fixit.demo", "1");
+if (query.get("still")) { // stands in for a visitor who has motion turned off
+  const real = window.matchMedia.bind(window); window.matchMedia = ((q: string) => q.includes("prefers-reduced-motion") ? { matches: true, addEventListener() {}, removeEventListener() {} } : real(q)) as any;
+  const flip = (rules: CSSRuleList) => { for (const rule of rules) if (rule instanceof CSSMediaRule) { const t = rule.media.mediaText; if (t.includes("no-preference")) rule.media.mediaText = "not all"; else if (t.includes("prefers-reduced-motion")) rule.media.mediaText = "all"; flip(rule.cssRules); } };
+  for (const sheet of document.styleSheets) flip(sheet.cssRules);
+}
 const narrow = Number(query.get("w"));
 if (narrow) {
   document.body.style.cssText = "margin:0;background:#777;display:flex;gap:16px;padding:8px";

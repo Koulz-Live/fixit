@@ -9,7 +9,7 @@ type P2 = { x: number; y: number; d: number };
 
 export type Finish = { door: string; top: string; handle: string };
 export type Module = "tall" | "drawers" | "sink" | "doors" | "oven";
-/** `frame` is the height kept in view, in metres; `wide` the width, 1.42 times the height unless given. */
+/** `frame` is the height kept in view, in metres; `wide` the width, which follows from the height unless given. */
 export type Camera = { yaw: number; pitch: number; frame: number; wide?: number; fov: number; x: number; y: number; z: number };
 
 export type Scene = {
@@ -86,7 +86,7 @@ export function drawKitchen(ctx: Ctx, w: number, h: number, s: Scene, layer?: Ct
   if (w < 2 || h < 2) return;
   const { cam } = s;
   // Fit the framed height, and on narrow screens the framed width too.
-  const frame = Math.max(cam.frame, ((cam.wide ?? cam.frame * 1.42) * h) / w);
+  const frame = Math.max(cam.frame, ((cam.wide ?? cam.frame * (w < h * 0.95 ? 1.24 : 1.42)) * h) / w);
   const dist = frame / 2 / Math.tan(cam.fov / 2), px = h / 2 / Math.tan(cam.fov / 2);
   const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), sp = Math.sin(cam.pitch), cp = Math.cos(cam.pitch);
   const eye: P3 = [cam.x + sy * cp * dist, cam.y + sp * dist, cam.z + cy * cp * dist];
