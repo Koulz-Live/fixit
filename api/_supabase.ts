@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { VercelRequest } from "@vercel/node";
+import type { VercelRequest } from "./_types.js";
 
 export type ApiIdentity = { user: { id: string; email?: string; user_metadata?: Record<string, unknown> }; userId: string; email: string; displayName: string; supabase: SupabaseClient };
 

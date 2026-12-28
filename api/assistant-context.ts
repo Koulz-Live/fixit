@@ -1,4 +1,4 @@
-import type { VercelRequest,VercelResponse } from "@vercel/node";
+import type { VercelRequest,VercelResponse } from "./_types.js";
 import { requireIdentity,statusFor } from "./_supabase.js";
 import { enforceRequestPolicy } from "./_security.js";
 export default async function handler(request:VercelRequest,response:VercelResponse){const policy=enforceRequestPolicy(request,response);if(!policy.allowed)return;try{if(request.method!=="GET")return response.status(405).json({error:"Method not allowed"});const identity=await requireIdentity(request);const{data:context,error:contextError}=await identity.supabase.rpc("ensure_marketplace_context",{p_display_name:identity.displayName});if(contextError)throw contextError;

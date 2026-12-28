@@ -2,7 +2,7 @@
 
 Fixit is a governed, multi-tenant furniture-care marketplace and artisan operating platform for repair, assembly and fitted installation.
 
-Clients can submit guided photos of furniture, purchased kitchen or bedroom units and the surrounding room. Multimodal AI creates a structured work-card draft, site-verification checklist and unpriced bill of materials. A verified artisan must physically validate measurements, parts, substrate, services, fixings, scope, safety and price before sending the client an official quotation. Accepted work flows through evidence milestones, invoicing, double-entry accounting and exportable management reports.
+Clients can submit guided photos of furniture, purchased kitchen or bedroom units and the surrounding room. An OpenAI language model drafts a structured work card, a site checklist and an unpriced bill of materials. An artisan must physically validate measurements, parts, substrate, services, fixings, scope, safety and price before sending the client an official quotation. Accepted work flows through evidence milestones, invoicing, double-entry accounting and exportable management reports.
 
 ## Technology
 
@@ -33,6 +33,12 @@ pnpm build
 ```
 
 The build type-checks the React application and Node API functions before producing the static application in `dist/`.
+
+GitHub runs the same build, the sample-data test and a package check on every pull request (`.github/workflows/checks.yml`).
+
+## Backups
+
+See [ops/backup](ops/backup/README.md) for the encrypted export and the restore test.
 
 ## Supabase
 
