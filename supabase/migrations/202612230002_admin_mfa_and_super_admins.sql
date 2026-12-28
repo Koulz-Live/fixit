@@ -1,5 +1,5 @@
 -- Admin portal: require a second sign-in step (authenticator app, Supabase Auth MFA) for every
--- platform-admin power, and make the two BetaX addresses super admins.
+-- platform-admin power, and let named people be invited as administrators.
 --
 -- How enforcement works: every admin check in the database goes through current_platform_role()
 -- and has_platform_permission() (RLS policies on admin tables, get_admin_portal, change_platform_role
@@ -13,8 +13,8 @@
 --   * The assignment row stays readable to its own user at aal1 (policy unchanged), so the app
 --     still knows to ask an admin for the code.
 --   * A lost phone is fixed by the project owner removing the factor in the Supabase dashboard
---     (Authentication > Users), after which the admin enrols again. A second super admin is added
---     below as a further fallback.
+--     (Authentication > Users), after which the admin enrols again. A second super admin is a
+--     further fallback.
 
 create or replace function public.session_has_mfa() returns boolean
 language sql stable set search_path=public as $$
@@ -84,15 +84,8 @@ drop trigger if exists claim_platform_admin_invite on public.profiles;
 create trigger claim_platform_admin_invite after insert on public.profiles
 for each row execute function public.claim_platform_admin_invite_on_profile();
 
--- The two BetaX super admins.
-insert into public.platform_admin_invites(email, role, invited_by, reason)
-select v.email, 'super_admin', (select p.user_id from public.profiles p where lower(p.email) = 'mncubekhulekani@gmail.com' limit 1), 'BetaX super admin'
-from (values ('mncubekhulekani@gmail.com'), ('khulekani@betax.co.za')) v(email)
-on conflict (email) do nothing;
-
--- Claim now for anyone who already has a profile (khulekani@betax.co.za claims on first sign-up).
-select public.claim_platform_admin_invite(p.user_id)
-from public.profiles p where lower(p.email) in ('mncubekhulekani@gmail.com','khulekani@betax.co.za');
+-- Administrator invitations are data, not code, so no address is kept in this file. In a new copy the database
+-- owner adds the first invitation by hand.
 
 revoke execute on function public.session_has_mfa() from public, anon;
 grant execute on function public.session_has_mfa() to authenticated, service_role;

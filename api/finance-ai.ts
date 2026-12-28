@@ -1,5 +1,5 @@
 import{createHash}from"node:crypto";
-import type{VercelRequest,VercelResponse}from"@vercel/node";
+import type{VercelRequest,VercelResponse}from "./_types.js";
 import{requireIdentity,statusFor}from"./_supabase.js";
 import{enforceRequestPolicy,recordSecurityEvent}from"./_security.js";
 

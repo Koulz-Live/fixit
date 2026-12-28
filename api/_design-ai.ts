@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "./_types.js";
 import { requireIdentity, statusFor, type ApiIdentity } from "./_supabase.js";
 import { enforceRequestPolicy, recordSecurityEvent } from "./_security.js";
 import { structuredResponse, type JsonSchema } from "./_openai.js";

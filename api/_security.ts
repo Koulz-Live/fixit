@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "./_types.js";
 import type { ApiIdentity } from "./_supabase.js";
 
 const windows = new Map<string, { count: number; resetAt: number }>();
